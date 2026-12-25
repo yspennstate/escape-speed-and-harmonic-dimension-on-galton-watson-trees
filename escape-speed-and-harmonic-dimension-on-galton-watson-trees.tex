@@ -1,0 +1,1300 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,left=1.08in,right=1.08in,top=1.07in,bottom=1.08in,headheight=14pt,footskip=30pt]{geometry}
+
+\usepackage{pict2e,longtable,array}
+\newcommand{\cpt}[3]{\put(#1,#2){\makebox(0,0){#3}}}
+\newcommand{\cpl}[3]{\put(#1,#2){\makebox(0,0)[l]{#3}}}
+
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Escape, speed and harmonic dimension on Galton-Watson trees},pdfauthor={Yitzchak Shmalo}}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\newcommand{\fineline}[4]{{\linethickness{.44pt}\Line(#1,#2)(#3,#4)}}
+\newcommand{\midbar}[4]{{\linethickness{1.4pt}\Line(#1,#2)(#3,#4)}}
+\newcommand{\heavybar}[4]{{\linethickness{2.8pt}\Line(#1,#2)(#3,#4)}}
+\newcommand{\sqmark}[1]{\makebox(0,0){\rule{#1}{#1}}}
+\makeatletter
+\def\section{\@startsection{section}{1}{\z@}{.9\linespacing\@plus\linespacing}{.6\linespacing}{\normalfont\large\bfseries\centering}}
+\def\@settitle{\begin{center}\normalfont\Large\bfseries\baselineskip19\p@\relax\@title\end{center}}
+\makeatother
+\pagestyle{plain}
+\begin{document}
+\title[Escape, speed and harmonic dimension]{Escape, speed and harmonic dimension\\ on Galton--Watson trees}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of
+Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\keywords{Biased random walk, Galton--Watson tree, escape probability, speed, harmonic measure, quasianalyticity, Gevrey regularity}
+
+
+\begin{abstract}
+Attach a parent to the root of a leafless Galton--Watson tree and run the $\lambda$-biased random walk, which steps to the parent with weight $\lambda$ and to each child with weight one. Lyons, Pemantle and Peres asked how smoothly the speed of this walk and the dimension of its harmonic measure depend on the bias. Behind both is the probability of avoiding the attached parent. Write $k$ for the smallest offspring number and $m$ for the mean, possibly infinite. In every finite $L^p$ the escape probability is real analytic below $k$ and has Taylor radius zero at every point of $[k,m)$. At a fixed bias $\lambda$ in that interval the norm of the $j$th Taylor coefficient, raised to the power $1/j$, has limsup growth of order $\log j$ if $\lambda>1$ and of order $j$ if $\lambda=1$. The logarithmic upper bound follows from an approximation that stops the complex recursion on rare subtrees. The lower bound uses nearly critical finite trees of prescribed degrees. In $L^\infty$, for biases $\lambda<\lambda'$ with $\lambda'\ge k$, the distance between the two escape probabilities is $1-\lambda/D$, where $D$ is the largest offspring number. For finite mean, the walk speed is smooth throughout the positive-speed interval. Both speed and harmonic dimension are quasianalytic above bias one. For trees with leaves we also compute the positive right derivative of speed at the onset of ballisticity.
+\end{abstract}
+\maketitle
+
+\section{The escape probability as a random function}\label{sec:intro}
+\leavevmode\phantomsection\label{def:walk}Lyons, Pemantle and Peres~\cite[Question 2]{lpp} asked how smoothly the speed of the biased random walk on a Galton--Watson tree, and the dimension of its harmonic measure, depend on the bias. We study this through the escape probability, regarded as a random function. A walk at a vertex with $Z$ children gives weight $\lambda$ to the parent and weight one to each child. Attach a parent to the root, start the walk at the root, and write
+\[
+ b(T,\lambda)=\Prob_T^\lambda\{\text{the walk never visits the attached parent}\}.
+\]
+Until we consider leaves, the offspring law is supported on the positive integers, $m=\E Z>1$, and $0<\lambda<m$. We allow $m=\infty$. Write
+\[
+ k=\min\operatorname{supp}Z,\qquad D=\sup\operatorname{supp}Z.
+\]
+\leavevmode\phantomsection\label{def:coef}We regard $b_\lambda=b(\cdot,\lambda)$ as a function on the same probability space of Galton--Watson trees for every bias. This coupling is important when taking derivatives. Put
+\[
+ A_{j,p}(\lambda)=\left(\frac{\|\partial_\lambda^j b_\lambda\|_p}{j!}\right)^{1/j}
+ \qquad (j\ge1),\qquad L_j=\log(e+j).
+\]
+
+\begin{theorem}\label{thm:main}
+For $1\le p<\infty$, the map $\lambda\mapsto b_\lambda$ is $C^\infty$ on $(0,m)$ and real analytic on $(0,k)$. On each compact subinterval of $(0,m)$ we have $A_{j,p}\le C_p j$. On each compact subinterval of $(1,m)$ we have $A_{j,p}\le C_p L_j$. At every $\lambda\in[k,m)$,
+\begin{align}
+ 0&<\limsup_{j\to\infty} A_{j,p}(\lambda)/L_j<\infty
+      &&\text{if }\lambda>1,\label{eq:logsharp}\\
+ 0&<\limsup_{j\to\infty} A_{j,p}(1)/j<\infty
+      &&\text{if }\lambda=1.\label{eq:pipesharp}
+\end{align}
+In particular the $L^p$ Taylor series has radius zero throughout $[k,m)$.
+\end{theorem}
+
+When $Z$ is constant, $k=m$ and $b_\lambda=1-\lambda/k$. In every other case, an interval of analyticity is followed by an interval on which, for every finite $p$, the Taylor series diverges in $L^p$ at every nonzero increment. For $\lambda>1$ the upper bound still determines the function from all its derivatives at any one point. Figure~\ref{fig:growth} shows the growth scales on $(0,m)$.
+
+\begin{theorem}\label{thm:sup}
+The map into $L^\infty$ is real analytic on $(0,k)$. For $0<\lambda<\lambda'<m$ with $\lambda'\ge k$,
+\begin{equation}\label{eq:sup}
+ \|b_\lambda-b_{\lambda'}\|_\infty=1-\lambda/D,
+\end{equation}
+where $\lambda/\infty=0$.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}\normalsize
+\begin{picture}(424,100)%
+\cpl{3}{85}{$k=1$}%
+\fineline{54}{73}{174}{73}%
+\heavybar{174}{73}{408}{73}%
+\cpt{111}{86}{analytic}%
+\cpt{298}{86}{$\log j$}%
+\put(174,73){\circle*{6}}%
+\put(174,73){\line(0,1){13}}%
+\cpt{174}{94}{$j$}%
+\cpt{54}{60}{$0$}%
+\cpt{174}{60}{$1$}%
+\cpt{410}{60}{$m$}%
+\cpl{3}{29}{$k>1$}%
+\fineline{54}{20}{255}{20}%
+\heavybar{255}{20}{408}{20}%
+\put(255,20){\circle*{6}}%
+\cpt{154}{34}{analytic}%
+\cpt{335}{34}{$\log j$}%
+\cpt{54}{7}{$0$}%
+\cpt{255}{7}{$k$}%
+\cpt{410}{7}{$m$}%
+\fineline{174}{17}{174}{23}%
+\cpt{174}{7}{$1$}%
+\put(410,73){\circle{4}}%
+\put(410,20){\circle{4}}%
+\end{picture}
+\caption{\normalsize Growth of Taylor coefficients for the random escape, for a nonconstant offspring law. On each thick interval the label gives the scale giving a positive finite limsup for $A_{j,p}$ divided by that scale, for fixed bias and finite $p$. At the single point $\lambda=k=1$ the order is $j$. The endpoint $m$ is excluded.}\label{fig:growth}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:vd}We turn to the speed and the dimension. Start the walk on the original tree with no added parent. Write $v(\lambda)$ for its almost sure limiting distance from the root per step. Give two distinct rays agreeing for precisely $h$ edges distance $e^{-h}$, and write $d(\lambda)$ for the almost sure Hausdorff dimension of the law of the limiting ray.
+
+\begin{theorem}\label{thm:dimension}
+For harmonic dimension $g=d$ assume $\E\log Z<\infty$. For speed $g=v$ assume $m<\infty$. In both cases $g$ is smooth on $(0,m)$ and real analytic on $[0,k)$; for $g=d$ these two statements are proved in~\cite{shmalo}. On each compact subinterval of $(0,m)$,
+\[
+ |g^{(j)}(\lambda)|\le C^{j+1}(j!)^2,\qquad j\ge0.
+\]
+On each compact subinterval of $(1,m)$ this improves to
+\[
+ |g^{(j)}(\lambda)|\le C^{j+1}j!\,L_j^j,\qquad j\ge0 .
+\]
+Consequently, two such functions having the same derivatives of every order, including order zero, at one common bias greater than one agree throughout their common interval above one.
+\end{theorem}
+
+For trees with leaves we obtain a separate formula in Theorem~\ref{thm:leaves}. It gives a nonzero right derivative at the transition from zero to positive speed.
+
+The estimates for the scalar functions need not be sharp. The lower bounds in Theorem~\ref{thm:main} use a set of trees chosen for each order of differentiation. Averaging over the trees can cancel their contribution. In particular these arguments leave the analyticity of the dimension and speed above $k$ undecided.
+
+\subsection*{Background and method}
+Transience below the mean goes back to Lyons~\cite{lyons}. A\"id\'ekon~\cite{aide} computed the speed from independent copies of the escape probability. Bowditch and Tokushige~\cite{bt} proved differentiability under their hypotheses in the central limit regime. Their subsequent analyticity claim was retracted~\cite{retraction}. Nagel~\cite{nagel} studies differentiability and monotonicity of the speed in a variant where some vertices have infinitely many children. Our argument uses bounds on complex disks together with real approximation rates. Convergence on a real interval alone would give no such conclusion. Lin~\cite{lin} and Rousselin~\cite{rous} obtained formulas for harmonic measure using the invariant law along a harmonic ray. The strict increase theorem of Shmalo~\cite{shmalo} proves smoothness of $d$ and analyticity below $k$. We use the path estimate of that work. The escape probability is an effective conductance~\cite{lpp}, so its recursion is the series and parallel law. Our question concerns the dependence of its bounds on the order of differentiation. The random function $b_\lambda$ retains information that is lost in a scalar average.
+
+On a tree truncated at depth $n$, an elementary complex perturbation has radius of order $1/n$. An exponentially accurate approximation on the real axis then gives the first, order-two Gevrey bound. Above bias one the response to a change in a single child contracts in absolute value. To propagate a large perturbation all the way to the root requires simultaneous atypical behavior in many subtrees. We make this precise by comparing the perturbation with a small multiple of the real escape. The probability that the excess exceeds a fixed threshold is doubly exponentially small in the reciprocal of the perturbation radius. This lets us use disks of radius $c/\log n$ for a constant $c>0$.
+
+For sharpness, prescribe a finite tree on which the conductance is nearly critical at the bias of interest. In a rescaled complex bias $w$, a scaled denominator tends to $(e^w-1)/w$. Its first nonzero imaginary zero obstructs a faster derivative bound. When every prescribed vertex has one child this costs only exponentially small probability. In the branching case the finite prefix has exponentially many vertices. We have to preserve the obstruction without prescribing exact equality of any two random subtrees.
+
+The proofs are in the appendices. Appendix~\ref{sec:wired} treats the uniform norm and the first derivative estimates. Appendices~\ref{sec:clip} and~\ref{sec:lower} prove the sharp growth bounds. Appendices~\ref{sec:scalar} and~\ref{sec:delproof} treat the scalar formulas and the speed transition. Appendix~\ref{sec:checks} records finite checks of parts of the calculation.
+
+\section{The speed formula}\label{sec:speedformula}
+\leavevmode\phantomsection\label{def:speed}Take a leafless tree first and assume $m<\infty$. Let $S$ be the sum of $Z+1$ independent escapes, conditional on $Z$, and define
+\begin{equation}\label{eq:speed}
+ M_\pm(\lambda)=\E\left[\frac{Z\pm\lambda}{Z+1}\frac{S}{\lambda-1+S}\right],
+ \qquad v(\lambda)=M_-(\lambda)/M_+(\lambda).
+\end{equation}
+For $\Prob(Z=1)<\lambda<m$ this is A\"id\'ekon's formula~\cite[Theorem~1.1]{aide}, after replacing the distinguished escape in the numerator by the average over $Z+1$ exchangeable copies. His lower limit for the bias is $\E[Zq^{Z-1}]$ with $q$ the extinction probability, which is $\Prob(Z=1)$ when there are no leaves. His remark before the theorem, that the speed is positive only above this limit, concerns trees with leaves. He also attaches an artificial parent to the root. This does not change the speed, because after the last visit to the root both walks have laws that are absolutely continuous with respect to the walk on a fresh tree conditioned never to visit the parent of its starting point. Lemma~\ref{lem:lowbias} extends the formula to all of $(0,m)$. Here the expectations refer to the finite-mean leafless law. Since $Z+1\ge2$, the denominator is at least $S/2$ also for $\lambda<1$. The expectation in the denominator is positive.
+
+\section{Leaves and the onset of positive speed}\label{sec:leaves}
+\leavevmode\phantomsection\label{def:leaves}Allow now an original offspring law of finite mean $1<m<\infty$ with positive mass at zero. Let $f$ be its generating function, $q\in(0,1)$ its extinction probability, $p=1-q$, and $\mu=f'(q)\in(0,1)$. Condition the tree to survive. Erasing finite branches leaves a Galton--Watson tree with positive offspring law
+\[
+ \pi_r=\frac1p\sum_{j\ge r}\Prob(Z=j)\binom jr p^r q^{j-r},\qquad r\ge1 .
+\]
+It has mean $m$ and $\pi_1=\mu$. Every excursion into a finite branch returns almost surely at positive bias, so erasing these excursions preserves escape and harmonic measure (Figure~\ref{fig:leaves}). The escape and harmonic dimension conclusions of Theorems~\ref{thm:main}, \ref{thm:sup} and~\ref{thm:dimension} therefore apply with the reduced law.
+
+\leavevmode\phantomsection\label{def:vorig}For speed one must account for time in the finite branches. The speed $v_{\rm orig}$ is zero for $0<\lambda\le\mu$ and positive for $\mu<\lambda<m$~\cite{lpp}. The behavior just above $\mu$ can be read from quantities on the reduced tree. \phantomsection\label{def:Ar}Write $M_\pm$ for \eqref{eq:speed} with law $\pi$. For independent escapes $x_0,x_1,\ldots$ in the reduced tree put
+\begin{equation}\label{eq:Ar}
+ A_r=\E\frac{x_0}{\lambda-1+\sum_{i=0}^r x_i},\qquad
+ B=\sum_{r\ge2} r\pi_r A_{r-1}.
+\end{equation}
+We first use $A_r$ only for $r\ge1$. By exchangeability, $A_r\le2/(r+1)$. The estimates of Appendix~\ref{sec:scalar} for the speed factor apply to $B$ as well, since $rA_{r-1}$ is the expected factor for a sum of $r$ escapes. In particular $B$ is real analytic around $\mu$ and strictly positive there.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}\normalsize
+\begin{picture}(424,114)%
+\midbar{20}{53}{60}{53}\midbar{60}{53}{100}{53}\midbar{100}{53}{140}{85}\midbar{100}{53}{140}{21}%
+\fineline{60}{53}{68}{83}\fineline{68}{83}{47}{99}\fineline{68}{83}{80}{97}%
+\fineline{100}{53}{132}{53}\fineline{132}{53}{149}{64}%
+\put(20,53){\circle*{6}}\put(60,53){\circle*{6}}%
+\put(100,53){\circle*{6}}%
+\put(140,85){\circle*{5}}\put(140,21){\circle*{5}}%
+\put(68,83){\circle*{4}}\put(47,99){\circle{4}}\put(80,97){\circle{4}}%
+\put(132,53){\circle*{4}}\put(149,64){\circle{4}}%
+\cpt{20}{39}{root}%
+\cpl{148}{86}{$\cdots$}\cpl{148}{21}{$\cdots$}%
+\cpt{82}{9}{surviving tree}%
+\fineline{182}{13}{182}{105}%
+\midbar{187}{86}{196}{86}%
+\cpl{200}{93}{Infinite child subtrees contribute}%
+\cpl{200}{79}{to both escape and speed.}%
+\cpl{200}{56}{A finite branch returns the walk}%
+\cpl{200}{42}{to its point of departure.}%
+\cpl{200}{17}{Delay term $2q\lambda B$ in \eqref{eq:delay}.}%
+\end{picture}
+\caption{\normalsize Surviving branches (thick lines) and finite branches ending in leaves (open circles). Erasing finite excursions leaves the limiting ray unchanged. Their contribution to the speed formula survives in the denominator of \eqref{eq:delay}.}\label{fig:leaves}
+\end{figure}
+
+\begin{theorem}\label{thm:leaves}
+For $\mu<\lambda<m$,
+\begin{equation}\label{eq:delay}
+ v_{\rm orig}(\lambda)=
+ \frac{p(\lambda-\mu) M_-(\lambda)}
+ {p(\lambda-\mu)M_+(\lambda)+2q\lambda B(\lambda)} .
+\end{equation}
+The speed has the two derivative bounds of Theorem~\ref{thm:dimension} on the positive-speed interval and its part above one, respectively. Its restriction to $(\mu,1)$ extends real analytically across $\mu$, with
+\begin{equation}\label{eq:jump}
+ v_{\rm orig}'(\mu+)=\frac{p M_-(\mu)}{2q\mu B(\mu)}>0.
+\end{equation}
+Consequently the actual speed has a corner at $\mu$.
+\end{theorem}
+See Appendix~\ref{sec:delproof} for the cancellation leading to \eqref{eq:delay}.
+
+\section*{Open problems}
+\begin{enumerate}
+\item Does the averaged escape $\E b_\lambda$ have a convergent Taylor series beyond the minimum degree? The lower bound uses a rare set with a prescribed prefix. Terms from other prefixes could have either sign. A two-point law supported on $\{1,2\}$ is a natural first case for computing signed coefficients.
+\item Is the dimension real analytic on $(0,m)$ under the logarithmic moment? A singularity in one expectation in \eqref{eq:dim} could disappear in the quotient. The stopped approximation gives no disk of fixed radius when the minimum degree is crossed. The earlier work~\cite{shmalo} proves smoothness on $(0,m)$ and asks this question.
+\item Is the speed real analytic throughout its positive-speed interval? The speed factor in \eqref{eq:speed} gains a symmetry from averaging $Z+1$ terms. Our bounds use this symmetry only to control the size of that factor. Above $k$ we have no bound on the distance from its complex poles to the real axis that is uniform in the depth.
+\item For a fixed typical tree, how large is the Taylor radius of the escape at a given bias? The event in \eqref{eq:prob-prefix} changes with the degree of the polynomial. Its probability can decay fast enough for a typical tree to avoid all but finitely many such events.
+\item Can one replace the running maximum in \eqref{eq:running} by individual coefficient estimates, with the appropriate dependence on parity? The contour test detects a nonzero moment of a pair of poles. It does not isolate a prescribed Taylor coefficient, and the two contributions can cancel.
+\end{enumerate}
+
+\section*{Code and data availability}
+The programs and their stored outputs are in the \texttt{code} directory of the repository
+\url{https://github.com/yspennstate/escape-speed-and-harmonic-dimension-on-galton-watson-trees}. They use Python 3.11 or later with its standard library. The programs \texttt{check.py}, \texttt{check\_leaves.py}, \texttt{moments.py} and \texttt{slope.py} print the contents of the files \texttt{check.json}, \texttt{check\_leaves.json}, \texttt{moments.json} and \texttt{slope.json}. Each takes a few seconds of processor time.
+
+Math Brain, the shared memory in which
+the AI systems record and look up claims and proofs, is at \url{https://github.com/yspennstate/math-brain-public}, and
+the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done with AI agents, Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory
+that Claude and Codex (OpenAI) agents have built, and working inside the Brain framework~\cite{BrainFramework}; see
+also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+Y. Shmalo holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement above.
+
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}
+\par\endgroup
+This work is part of the author's Math Brain research project on AI systems proving mathematical problems~\cite{MathBrainPaper}. A map of the author's research results is at \url{https://yspennstate.github.io/math-brain/}. The question studied is due to Lyons, Pemantle and Peres~\cite{lpp}, and the results rest on the work of Lyons~\cite{lyons} on transience, A\"id\'ekon~\cite{aide} on the speed, and Lin~\cite{lin} and Rousselin~\cite{rous} on harmonic measure. \mbox{OpenAI} Codex developed the stopped approximation, the lower bound using prescribed trees and the speed calculation, wrote the manuscript and the programs, and ran the finite checks. Claude (Anthropic) reviewed the proofs, showed that the cited speed formula covers only larger biases, and wrote the proof of Lemma~\ref{lem:lowbias} for the smaller ones. A second Claude pass checked that lemma. Claude also checked the programs and prepared the layout of the paper. These checks are not peer review or formal verification. The author directed the work and decides on its dissemination. The author takes full responsibility for the content of the paper.
+
+\appendix
+\section{Wired trees and uniform convergence}\label{sec:wired}
+\phantomsection\label{def:wired}Write $T_i$ for the child subtrees. Truncating a tree at depth $n$ and declaring success on reaching the boundary gives the wired escape $b_n$. Thus $b_0=1$ and, with the parameter suppressed,
+\begin{equation}\label{eq:rec}
+ s_n=\sum_{i=1}^Z b_{n-1}(T_i),\qquad
+ b_n=\frac{s_n}{\lambda+s_n},\qquad b_n\downarrow b.
+\end{equation}
+Indeed, a visit to the root is followed by failure with relative weight $\lambda$ or by an excursion, which succeeds through child $i$ with relative weight $b_{n-1}(T_i)$. The remaining excursions return to the root. The limiting variables satisfy the same recursion with $s=\sum_i b(T_i)$. Monotonicity in $\lambda$ follows first at finite depth and then in the limit. Positivity for each $\lambda<m$ follows from transience~\cite{lyons}. If the mean is infinite, keep at most $M$ children per vertex with $\E\min(Z,M)>\lambda$ and use monotonicity in the tree. Applying these facts at a countable set of biases gives positivity throughout the transient interval, simultaneously in all subtrees, almost surely.
+
+\begin{lemma}\label{lem:wire}
+\phantomsection\label{def:interval}For $I=[l,L]\subset(0,m)$ there are $a,C>0$ such that
+\[
+ \E\left[\sup_{\lambda\in I}(1-b/b_n)\mid Z=d\right]\le C e^{-an}
+\]
+for every $d$ in the support. The constants throughout the paper can depend on $I$ and the offspring law.
+\end{lemma}
+\begin{proof}
+Here is the path bound from~\cite{shmalo}, in a form uniform in the root degree. \phantomsection\label{def:p0}Choose $c>0$ small enough that $p_0=\Prob(b_L\ge c)$ satisfies
+$\E[Z(1-p_0)^{Z-1}]<1$. Indeed, as $c\downarrow0$ the expectation tends to $\Prob(Z=1)<1$ by bounded convergence. \phantomsection\label{def:path}For a downward edge $e$ let $K_e$ count siblings of the chosen child with escape at $L$ at least $c$. Put $V_e=L/(L+cK_e)$. Direct subtraction gives
+\[
+ 1-\frac b{b_n}=\frac{\lambda}{\lambda+s}
+ \sum_{i=1}^Z\frac{b_{n-1}(T_i)}{s_n}\left(1-\frac{b(T_i)}{b_{n-1}(T_i)}\right).
+\]
+The first factor is at most $V_e$ for every possible next edge. Thus the relative error is at most $U_n$, the largest of the products of $V_e$ along downward paths of length $n$ from the root. Figure~\ref{fig:siblings} shows the bound for two successive edges.
+
+\leavevmode\phantomsection\label{def:Bd}For $B_d\sim\operatorname{Bin}(d-1,p_0)$ put
+\[
+ a_d(h)=d\,\E\left[\left(\frac{L}{L+cB_d}\right)^h\right].
+\]
+For $h\ge2$ these numbers are bounded uniformly in $d,h$. Split at $p_0(d-1)/2$ and use an exponential binomial tail bound. Hence $\rho=\E a_Z(h)<1$ for some large $h$ by the choice of $p_0$. The siblings are independent of the chosen subtree. Summing the $h$th powers of the products over paths gives
+$\E[U_n^h\mid Z=d]\le a_d(h)\rho^{n-1}$. Taking the $h$th root proves the claim.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}\normalsize
+\begin{picture}(424,118)%
+\fineline{90}{100}{42}{66}\fineline{90}{100}{135.14}{68.02}%
+\fineline{90}{100}{90}{66}%
+\fineline{42}{66}{25}{32}\fineline{42}{66}{55}{32}%
+\midbar{90}{100}{90}{66}\midbar{90}{66}{118}{32}%
+\fineline{90}{66}{86}{32}\fineline{139.17}{62.70}{150}{32}\fineline{140.72}{63.80}{180}{32}%
+\put(90,100){\circle*{6}}%
+\put(90,66){\circle*{6}}%
+\put(118,32){\circle*{6}}%
+\put(42,66){\sqmark{6.4pt}}%
+\put(138,66){\circle{7}}%
+\put(86,32){\sqmark{6.4pt}}%
+\cpt{90}{111}{root}%
+\cpt{106}{19}{chosen subtree}%
+\cpt{16}{68}{$b_L\ge c$}%
+\cpl{146}{66}{$b_L<c$}%
+\fineline{205}{11}{205}{105}%
+\midbar{217}{88}{231}{88}\put(224,88){\circle*{6}}%
+\cpl{236}{88}{chosen path}%
+\put(224,67){\sqmark{6.4pt}}%
+\cpl{236}{67}{sibling counted by $K_e$}%
+\put(224,46){\circle{7}}%
+\cpl{236}{46}{sibling omitted from $K_e$}%
+\cpl{220}{20}{$V_{e_1}V_{e_2}=(L/(L+c))^2$}%
+\end{picture}
+\caption{\normalsize The path bound for two successive edges. Each edge has one sibling subtree with escape at the upper bias $L$ at least $c$. The bound for an edge uses only the other child trees, which are independent of the chosen subtree.}\label{fig:siblings}
+\end{figure}
+
+\subsection{The uniform norm}\label{sec:uniform}
+\leavevmode\lower4pt\hbox{\phantomsection\label{def:incr}}For a complex increment $z-\lambda$ write $\delta=|z/\lambda-1|$. If the relative change in the real child sum $s_n$ is $\epsilon$ and $u=1-b_n(\lambda)$, then
+\begin{equation}\label{eq:relative}
+ \frac{b_n(z)}{b_n(\lambda)}-1
+   =\frac{u(\epsilon-(z/\lambda-1))}{1+b_n(\lambda)\epsilon+u(z/\lambda-1)} .
+\end{equation}
+The relative change of a sum is a real convex combination of the child relative changes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sup}]
+Comparison with a regular $k$-ary tree gives $b_n(\lambda)\ge1-\lambda/k$ for $\lambda<k$. On $I\subset(0,k)$, $u\le L/k<1$. Choose $\kappa\in(0,1-L/k)$ and then $\delta_0<\kappa$ such that $(L/k)(\kappa+\delta_0)/(1-\kappa)\le\kappa$. By \eqref{eq:relative} all the wired functions are holomorphic and uniformly bounded on the corresponding disks, independently of the tree and depth. The relative-error identity in the proof of Lemma~\ref{lem:wire} gives uniform convergence on the real interval, with error at most $(L/k)^n$. The holomorphic convergence on smaller disks follows from the estimate in Lemma~\ref{lem:propagate} below, applied to successive differences. This proves analyticity in the uniform norm.
+
+For the second assertion, comparison with a regular $D$-ary tree if $D<\infty$ gives the upper bound. Fix a degree $d>\lambda'$ in the support and prescribe the first $n$ generations of parents to have $d$ children each, followed by $r$ generations of parents with $k$ children each. Below these prescribe only that each of the finitely many terminal subtrees have escape at $\lambda$ at least a fixed $c>0$ of positive probability. The event has positive probability. With common terminal escape $x>0$, the reciprocal escape at bias $t$ is
+\begin{equation}\label{eq:terrace}
+ \sum_{i=0}^{n-1}(t/d)^i
+  +(t/d)^n\left(\sum_{i=0}^{r-1}(t/k)^i+(t/k)^r/x\right).
+\end{equation}
+Use $x=c$ for a lower bound on escape at $\lambda$ and $x=1$ for an upper bound at $\lambda'$.
+If $\lambda'>k$, take $r=\lceil an\rceil$ with
+\[
+ a>\frac{\log(d/\lambda')}{\log(\lambda'/k)},\qquad
+ a<\frac{\log(d/\lambda)}{\log(\lambda/k)}\quad\text{if }\lambda>k.
+\]
+The quotient is strictly decreasing on $(k,d)$. If $\lambda'=k$, take $r=\lceil(d/k)^{2n}\rceil$, using $\lambda<k$. In either case the second term in \eqref{eq:terrace} tends to zero at $\lambda$ and to infinity at $\lambda'$. Hence the norm is at least $1-\lambda/d$. Figure~\ref{fig:terrace} shows the gap along one such family. Take $d=D$ or let $d$ tend to infinity.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}\normalsize
+\begin{picture}(424,149)%
+\fineline{42}{22}{308}{22}\fineline{42}{22}{42}{138}%
+\fineline{42}{134.5}{308}{134.5}%
+\cpt{19}{134.5}{$0.625$}\cpt{22}{76}{$0.30$}\cpt{22}{22}{$0$}%
+\fineline{38}{76}{42}{76}%
+\cpl{315}{134.5}{limit $5/8$}%
+\midbar{313}{105}{329}{105}\put(321,105){\circle*{4.4}}%
+\cpl{332}{105}{$b(3/2)$}%
+\midbar{313}{78}{329}{78}\put(321,78){\sqmark{4.4pt}}%
+\cpl{332}{78}{$b(2)$}%
+\fineline{313}{48}{317}{48}\fineline{325}{48}{329}{48}\put(321,48){\circle{8}}%
+\cpl{332}{48}{difference}%
+\cpl{315}{11}{depth $n$}%
+\cpt{42}{11}{$0$}%
+\cpt{74}{11}{$4$}%
+\cpt{106}{11}{$8$}%
+\cpt{138}{11}{$12$}%
+\cpt{170}{11}{$16$}%
+\cpt{234}{11}{$24$}%
+\cpt{298}{11}{$32$}%
+\begingroup\linethickness{1.05pt}%
+\polyline(42.00,112.00)(74.00,96.08)(106.00,121.91)(138.00,131.38)(170.00,133.78)(234.00,134.46)(298.00,134.50)%
+\put(42.00,112.00){\circle*{4.4}}%
+\put(74.00,96.08){\circle*{4.4}}%
+\put(106.00,121.91){\circle*{4.4}}%
+\put(138.00,131.38){\circle*{4.4}}%
+\put(170.00,133.78){\circle*{4.4}}%
+\put(234.00,134.46){\circle*{4.4}}%
+\put(298.00,134.50){\circle*{4.4}}%
+\endgroup%
+\begingroup\linethickness{1.05pt}%
+\polyline(42.00,112.00)(74.00,35.03)(106.00,25.60)(138.00,22.93)(170.00,22.23)(234.00,22.01)(298.00,22.00)%
+\put(42.00,112.00){\sqmark{4.4pt}}%
+\put(74.00,35.03){\sqmark{4.4pt}}%
+\put(106.00,25.60){\sqmark{4.4pt}}%
+\put(138.00,22.93){\sqmark{4.4pt}}%
+\put(170.00,22.23){\sqmark{4.4pt}}%
+\put(234.00,22.01){\sqmark{4.4pt}}%
+\put(298.00,22.00){\sqmark{4.4pt}}%
+\endgroup%
+\begingroup\linethickness{.5pt}%
+\polyline(42.00,22.00)(74.00,83.05)(106.00,118.31)(138.00,130.45)(170.00,133.55)(234.00,134.45)(298.00,134.50)%
+\put(42.00,22.00){\circle{8}}%
+\put(74.00,83.05){\circle{8}}%
+\put(106.00,118.31){\circle{8}}%
+\put(138.00,130.45){\circle{8}}%
+\put(170.00,133.55){\circle{8}}%
+\put(234.00,134.45){\circle{8}}%
+\put(298.00,134.50){\circle{8}}%
+\endgroup%
+%
+\end{picture}
+\caption{\normalsize A family realizing the uniform-norm gap. There are $n$ levels of degree four and $3n/2$ of degree one with terminal escape $1/2$. The difference tends to $5/8$. Points use \eqref{eq:terrace}, joined only to guide the eye. The two upper curves nearly coincide from $n=12$ onward.}\label{fig:terrace}
+\end{figure}
+
+\subsection{From complex disks to derivative bounds}
+\begin{lemma}\label{lem:propagate}
+\phantomsection\label{def:approx}Let $f$ be a real-parameter function taking values in a complex Banach space. At each center $\lambda$ of a compact interval, suppose that for $n\ge n_0$ there are holomorphic approximants $f_{n,\lambda}$ bounded by $C$ on $|z-\lambda|<r_n$. The radii decrease weakly with $n$, with $r_{n+1}\ge c r_n$ and $r_n\ge c/n$. Suppose that the approximation error on the entire real diameter is at most $C e^{-a n}$ in norm. Then at interior points $f$ is smooth and
+\begin{equation}\label{eq:prop}
+ \|f^{(j)}(\lambda)\|\le C j!\sum_{n\ge n_0}e^{-a' n}(C'/r_n)^j .
+\end{equation}
+If the radii are constant, $f$ has a holomorphic extension locally.
+\end{lemma}
+\begin{proof}
+For a scalar holomorphic function bounded by $M$ on the unit disk and by $\epsilon\le M$ on its real diameter, the bound on the disk of radius $1/2$ is $M(\epsilon/M)^\theta$ for an absolute \phantomsection\label{def:thetaexp}$\theta>0$. Apply the maximum principle to the subharmonic logarithm in each half disk. The harmonic measure of the diameter has a positive lower bound on the smaller half disk, by continuity up to the open diameter and positivity in the interior. The same estimate in norm follows by testing against all linear functionals of norm one.
+
+\leavevmode\phantomsection\label{def:Jj}Apply this estimate to the difference between consecutive approximants at the same center on their common disk. Cauchy's formula gives bounds $C e^{-a'n}j!(C'/r_n)^j$ on their derivative differences at that center. The series is summable by the lower bound on $r_n$. Write $J_j(x)=\lim_n f_{n,x}^{(j)}(x)$. Summing the bounds and including the first term proves \eqref{eq:prop} for $J_j$. For fixed $j$ the error at depth $n$ is $O_j(e^{-a''n})$, uniformly in $x$.
+
+For $y=x+h$ take $n=\lfloor |h|^{-1/2}\rfloor$. The disk of radius $r_n/2$ centered at $y$ is common to both approximants at level $n$. Their difference has real error at most $2Ce^{-an}$. The same two estimates therefore give $J_j(y)=f_{n,x}^{(j)}(y)+O_j(e^{-a''n})$, after reducing $a''$ if needed. Along the segment from $x$ to $y$, the derivatives of order $j+2$ of $f_{n,x}$ are bounded independently of $n$ by telescoping at $x$ and using Cauchy's formula on disks of radius $r_{i+1}/4$ about points of the segment for each difference with $i<n$. Taylor's formula now gives
+\[
+ J_j(x+h)=J_j(x)+hJ_{j+1}(x)+O_j(h^2).
+\]
+Since $J_0=f$, this identifies every derivative. For a common radius the consecutive differences converge summably on a smaller disk.
+\end{proof}
+
+In particular $r_n=c/n$ gives $C^{j+1}(j!)^2$, by comparison of $\sum e^{-a'n} n^j$ with an integral. For $r_n=c/\log(e+n)$ the bound is $C^{j+1}j!L_j^j$. Indeed,
+\[
+ \log(e+n)\le L_j+n/(e+j)
+\]
+by concavity, and $(L_j+n/(e+j))^j\le 2^j(L_j^j+n^j/(e+j)^j)$. The same integral bound and $j!\le(e+j)^j$ suffice. Figure~\ref{fig:radii} shows how the three kinds of radius
+enter the sum.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}\normalsize
+\begin{picture}(424,158)%
+\fineline{30.00}{24.00}{200.00}{24.00}%
+\fineline{30.00}{24.00}{30.00}{128.00}%
+\fineline{27.00}{24.00}{30.00}{24.00}%
+\cpt{18.0}{24.0}{$0$}%
+\fineline{27.00}{49.00}{30.00}{49.00}%
+\cpt{18.0}{49.0}{$4$}%
+\fineline{27.00}{74.00}{30.00}{74.00}%
+\cpt{18.0}{74.0}{$8$}%
+\fineline{27.00}{99.00}{30.00}{99.00}%
+\cpt{18.0}{99.0}{$12$}%
+\fineline{27.00}{124.00}{30.00}{124.00}%
+\cpt{18.0}{124.0}{$16$}%
+\fineline{30.00}{21.00}{30.00}{24.00}%
+\cpt{30.0}{13.0}{$1$}%
+\fineline{68.08}{21.00}{68.08}{24.00}%
+\cpt{68.1}{13.0}{$10$}%
+\fineline{110.38}{21.00}{110.38}{24.00}%
+\cpt{110.4}{13.0}{$20$}%
+\fineline{152.69}{21.00}{152.69}{24.00}%
+\cpt{152.7}{13.0}{$30$}%
+\fineline{195.00}{21.00}{195.00}{24.00}%
+\cpt{195.0}{13.0}{$40$}%
+\cpl{207.0}{24.0}{$j$}%
+\cpl{34.0}{136.0}{$j$th root}%
+{\linethickness{2.40pt}\polyline(30.00,29.75)(34.23,32.82)(38.46,35.36)(42.69,37.83)(46.92,40.28)(51.15,42.71)(55.38,45.13)(59.62,47.53)(63.85,49.92)(68.08,52.30)(72.31,54.68)(76.54,57.06)(80.77,59.42)(85.00,61.79)(89.23,64.15)(93.46,66.50)(97.69,68.86)(101.92,71.21)(106.15,73.56)(110.38,75.90)(114.62,78.25)(118.85,80.59)(123.08,82.93)(127.31,85.27)(131.54,87.61)(135.77,89.94)(140.00,92.28)(144.23,94.61)(148.46,96.95)(152.69,99.28)(156.92,101.61)(161.15,103.94)(165.38,106.27)(169.62,108.60)(173.85,110.92)(178.08,113.25)(182.31,115.58)(186.54,117.90)(190.77,120.23)(195.00,122.55)}%
+{\linethickness{1.20pt}\polyline(30.00,29.23)(34.23,30.92)(38.46,31.64)(42.69,32.08)(46.92,32.40)(51.15,32.65)(55.38,32.87)(59.62,33.08)(63.85,33.27)(68.08,33.45)(72.31,33.63)(76.54,33.80)(80.77,33.96)(85.00,34.12)(89.23,34.28)(93.46,34.43)(97.69,34.58)(101.92,34.73)(106.15,34.87)(110.38,35.00)(114.62,35.14)(118.85,35.26)(123.08,35.39)(127.31,35.51)(131.54,35.63)(135.77,35.75)(140.00,35.86)(144.23,35.97)(148.46,36.08)(152.69,36.19)(156.92,36.29)(161.15,36.39)(165.38,36.49)(169.62,36.59)(173.85,36.68)(178.08,36.77)(182.31,36.86)(186.54,36.95)(190.77,37.04)(195.00,37.13)}%
+{\linethickness{1.20pt}\Line(30.00,27.64)(33.86,28.67)\Line(36.84,29.05)(38.46,29.22)\Line(38.46,29.22)(40.82,29.35)\Line(43.82,29.50)(46.92,29.61)\Line(46.92,29.61)(47.82,29.63)\Line(50.82,29.70)(51.15,29.71)\Line(51.15,29.71)(54.82,29.77)\Line(57.82,29.82)(59.62,29.84)\Line(59.62,29.84)(61.82,29.86)\Line(64.82,29.89)(68.08,29.92)\Line(68.08,29.92)(68.82,29.93)\Line(71.82,29.95)(72.31,29.95)\Line(72.31,29.95)(75.82,29.97)\Line(78.82,29.99)(80.77,30.00)\Line(80.77,30.00)(82.82,30.00)\Line(85.82,30.02)(89.23,30.03)\Line(89.23,30.03)(89.82,30.03)\Line(92.82,30.04)(93.46,30.04)\Line(93.46,30.04)(96.82,30.05)\Line(99.82,30.06)(101.92,30.06)\Line(101.92,30.06)(103.82,30.07)\Line(106.82,30.08)(110.38,30.08)\Line(110.38,30.08)(110.82,30.08)\Line(113.82,30.09)(114.62,30.09)\Line(114.62,30.09)(117.82,30.10)\Line(120.82,30.10)(123.08,30.10)\Line(123.08,30.10)(124.82,30.11)\Line(127.82,30.11)(131.54,30.12)\Line(131.54,30.12)(131.82,30.12)\Line(134.82,30.12)(135.77,30.12)\Line(135.77,30.12)(138.82,30.12)\Line(141.82,30.13)(144.23,30.13)\Line(144.23,30.13)(145.82,30.13)\Line(148.82,30.13)(152.69,30.14)\Line(152.69,30.14)(152.82,30.14)\Line(155.82,30.14)(156.92,30.14)\Line(156.92,30.14)(159.82,30.14)\Line(162.82,30.15)(165.38,30.15)\Line(165.38,30.15)(166.82,30.15)\Line(169.82,30.15)(173.82,30.15)\Line(176.82,30.16)(178.08,30.16)\Line(178.08,30.16)(180.82,30.16)\Line(183.82,30.16)(186.54,30.16)\Line(186.54,30.16)(187.82,30.16)\Line(190.82,30.16)(194.82,30.17)}%
+\fineline{250.00}{24.00}{415.00}{24.00}%
+\fineline{250.00}{24.00}{250.00}{128.00}%
+\fineline{250.00}{21.00}{250.00}{24.00}%
+\cpt{250.0}{13.0}{$1$}%
+\fineline{286.92}{21.00}{286.92}{24.00}%
+\cpt{286.9}{13.0}{$10$}%
+\fineline{327.95}{21.00}{327.95}{24.00}%
+\cpt{327.9}{13.0}{$20$}%
+\fineline{368.97}{21.00}{368.97}{24.00}%
+\cpt{369.0}{13.0}{$30$}%
+\fineline{410.00}{21.00}{410.00}{24.00}%
+\cpt{410.0}{13.0}{$40$}%
+\cpl{418.0}{30.0}{$n$}%
+\fineline{247.00}{124.00}{250.00}{124.00}%
+\cpt{241.0}{124.0}{$1$}%
+{\linethickness{2.40pt}\polyline(250.00,24.00)(254.10,24.00)(258.21,24.05)(262.31,24.56)(266.41,27.00)(270.51,33.85)(274.62,47.04)(278.72,66.08)(282.82,87.62)(286.92,106.87)(291.03,119.68)(295.13,124.00)(299.23,120.13)(303.33,110.05)(307.44,96.45)(311.54,81.82)(315.64,68.03)(319.74,56.16)(323.85,46.64)(327.95,39.41)(332.05,34.18)(336.15,30.55)(340.26,28.11)(344.36,26.52)(348.46,25.51)(352.56,24.89)(356.67,24.51)(360.77,24.29)(364.87,24.16)(368.97,24.09)(373.08,24.05)(377.18,24.03)(381.28,24.01)(385.38,24.01)(389.49,24.00)(393.59,24.00)(397.69,24.00)(401.79,24.00)(405.90,24.00)(410.00,24.00)}%
+{\linethickness{1.20pt}\polyline(250.00,47.16)(254.10,86.97)(258.21,118.10)(262.31,124.00)(266.41,109.54)(270.51,87.04)(274.62,65.72)(278.72,49.46)(282.82,38.58)(286.92,31.95)(291.03,28.16)(295.13,26.10)(299.23,25.03)(303.33,24.50)(307.44,24.23)(311.54,24.11)(315.64,24.05)(319.74,24.02)(323.85,24.01)(327.95,24.00)(332.05,24.00)(336.15,24.00)(340.26,24.00)(344.36,24.00)(348.46,24.00)(352.56,24.00)(356.67,24.00)(360.77,24.00)(364.87,24.00)(368.97,24.00)(373.08,24.00)(377.18,24.00)(381.28,24.00)(385.38,24.00)(389.49,24.00)(393.59,24.00)(397.69,24.00)(401.79,24.00)(405.90,24.00)(410.00,24.00)}%
+{\linethickness{1.20pt}\Line(250.00,124.00)(250.26,120.01)\Line(250.45,117.01)(250.71,113.02)\Line(250.91,110.03)(251.17,106.04)\Line(251.36,103.04)(251.62,99.05)\Line(251.81,96.06)(252.07,92.07)\Line(252.27,89.07)(252.53,85.08)\Line(252.72,82.09)(252.98,78.10)\Line(253.17,75.10)(253.43,71.11)\Line(253.63,68.12)(253.89,64.13)\Line(254.08,61.13)(254.10,60.79)\Line(254.10,60.79)(254.74,57.19)\Line(255.26,54.23)(255.95,50.30)\Line(256.47,47.34)(257.17,43.40)\Line(257.69,40.45)(258.21,37.53)\Line(258.21,37.53)(258.66,36.59)\Line(259.95,33.89)(261.68,30.28)\Line(263.54,28.03)(266.41,25.83)\Line(266.41,25.83)(266.78,25.73)\Line(269.67,24.91)(270.51,24.67)\Line(270.51,24.67)(273.62,24.35)\Line(276.61,24.17)(278.72,24.09)\Line(278.72,24.09)(280.61,24.06)\Line(283.61,24.03)(286.92,24.01)\Line(286.92,24.01)(287.61,24.01)\Line(290.61,24.01)(291.03,24.00)\Line(291.03,24.00)(294.61,24.00)\Line(297.61,24.00)(299.23,24.00)\Line(299.23,24.00)(301.61,24.00)\Line(304.61,24.00)(307.44,24.00)\Line(307.44,24.00)(308.61,24.00)\Line(311.61,24.00)(315.61,24.00)\Line(318.61,24.00)(319.74,24.00)\Line(319.74,24.00)(322.61,24.00)\Line(325.61,24.00)(327.95,24.00)\Line(327.95,24.00)(329.61,24.00)\Line(332.61,24.00)(336.15,24.00)\Line(336.15,24.00)(336.61,24.00)\Line(339.61,24.00)(340.26,24.00)\Line(340.26,24.00)(343.61,24.00)\Line(346.61,24.00)(348.46,24.00)\Line(348.46,24.00)(350.61,24.00)\Line(353.61,24.00)(356.67,24.00)\Line(356.67,24.00)(357.61,24.00)\Line(360.61,24.00)(360.77,24.00)\Line(360.77,24.00)(364.61,24.00)\Line(367.61,24.00)(368.97,24.00)\Line(368.97,24.00)(371.61,24.00)\Line(374.61,24.00)(377.18,24.00)\Line(377.18,24.00)(378.61,24.00)\Line(381.61,24.00)(385.38,24.00)\Line(385.38,24.00)(385.61,24.00)\Line(388.61,24.00)(389.49,24.00)\Line(389.49,24.00)(392.61,24.00)\Line(395.61,24.00)(397.69,24.00)\Line(397.69,24.00)(399.61,24.00)\Line(402.61,24.00)(405.90,24.00)\Line(405.90,24.00)(406.61,24.00)\Line(409.61,24.00)(410.00,24.00)}%
+\heavybar{64}{150}{82}{150}%
+\cpl{86.0}{150.0}{$r_n=1/n$}%
+\midbar{168}{150}{186}{150}%
+\cpl{190.0}{150.0}{$r_n=1/\log(e+n)$}%
+{\linethickness{1.20pt}\Line(306.00,150.00)(310.00,150.00)\Line(313.00,150.00)(317.00,150.00)\Line(320.00,150.00)(324.00,150.00)}%
+\cpl{328.0}{150.0}{$r_n=1$}%
+\end{picture}
+\caption{\normalsize The sum in \eqref{eq:prop} for three choices of radius, with $a'=C'=1$. Left: $\bigl(\sum_{n\ge1}e^{-n}r_n^{-j}\bigr)^{1/j}$, which stays bounded for a constant radius, grows like $\log j$ for $r_n=1/\log(e+n)$ and like $j$ for $r_n=1/n$. Right: the terms of the sum for $j=12$, each divided by its largest term. The depth that contributes most is $n=1$, $n=4$ and $n=12$ for radii $1$, $1/\log(e+n)$ and $1/n$.}\label{fig:radii}
+\end{figure}
+
+
+\begin{proposition}\label{prop:basic}
+On each compact $I\subset(0,m)$ the escape satisfies the first derivative bound of Theorem~\ref{thm:main} for every finite $p$.
+\end{proposition}
+\begin{proof}
+\phantomsection\label{def:eh}The estimate starts from the finite-depth complex bound of~\cite{shmalo}. Enlarge $I$ a little within the transient interval. For $|z-\lambda|<c/n$ consider a fixed tree of depth $n$. The relative change at height $h$ above its boundary is at most
+$e_h=(1-\delta)^{-h}-1$. Indeed, in \eqref{eq:relative} the denominator has modulus at least $u(1-\delta)+b_h(\lambda)(1-e_{h-1})$ and $e_h=(e_{h-1}+\delta)/(1-\delta)$. Choose $c$ so small that $e_n<1/4$, uniformly. Thus $b_n$ is holomorphic and uniformly bounded on that disk. The bound gives holomorphy with values in $L^p$ by Cauchy's formula, or by the uniformly bounded Taylor coefficients on smaller disks. On the real diameters Lemma~\ref{lem:wire} gives $L^p$ error at most $C^{1/p}e^{-an/p}$ since the pointwise error is at most one. Apply Lemma~\ref{lem:propagate}.
+\end{proof}
+
+\section{A larger disk above bias one}\label{sec:clip}
+\leavevmode\phantomsection\label{def:surr}Assume in this section that $I=[l,L]\subset(1,m)$. Fix $\lambda\in I$ and a disk of radius $r$ about $\lambda$. Each vertex of a wired tree has a real center value $b$ calculated at $\lambda$. Temporarily suppress its depth. We construct both a holomorphic surrogate $\widetilde b$ and a nonnegative bound $D_v$ for $|\widetilde b(z)-b|$ on this disk. The surrogate equals the wired escape at the center.
+
+\leavevmode\phantomsection\label{def:H}Let $s=\sum b_i$, $b=s/(\lambda+s)$ and $E=\sum D_i$, where the indices run over the children of $v$. Define
+\[
+ H(s,E)=
+ \frac{\lambda E+sr}{(\lambda+s)(\lambda+s-r-E)}
+\]
+when the second denominator factor is positive, and $H(s,E)=+\infty$ otherwise. This is the perturbation bound obtained by inserting the child surrogates in \eqref{eq:rec}. Choose constants $0<t_0<t_1<1/4$ and $\delta>0$ as below. At a terminal vertex put $\widetilde b=1$ and $D_v=0$. At each earlier vertex set
+\begin{align}
+ D_v&=\min\{H(s,E),t_1 b+\delta\},\label{eq:cut}\\
+ \widetilde b(z)&=
+ \begin{cases}
+ \displaystyle\frac{\sum_i\widetilde b_i(z)}{z+\sum_i\widetilde b_i(z)}
+            &\text{if } H(s,E)<t_1 b+\delta,\\[5pt]
+ b          &\text{otherwise}.
+ \end{cases}\notag
+\end{align}
+Call the second event a stop. It depends on the tree, the center and the radius, and is fixed for the whole disk. Thus every surrogate is holomorphic, $|\widetilde b(z)-b|\le D_v$, and $\widetilde b$ takes values in $[0,1]$ on the real diameter (Figure~\ref{fig:surrogate}).
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}\normalsize
+\begin{picture}(430,154)%
+\midbar{212.00}{138.00}{118.00}{103.00}%
+\midbar{118.00}{103.00}{68.00}{66.00}%
+\midbar{118.00}{103.00}{168.00}{66.00}%
+\midbar{212.00}{138.00}{306.00}{103.00}%
+\midbar{306.00}{103.00}{254.00}{66.00}%
+\midbar{306.00}{103.00}{306.00}{66.00}%
+\midbar{306.00}{103.00}{362.00}{66.00}%
+\midbar{68.00}{66.00}{48.00}{28.00}%
+\put(48.00,28.00){\circle*{5.0}}%
+\midbar{68.00}{66.00}{88.00}{28.00}%
+\put(88.00,28.00){\circle*{5.0}}%
+{\linethickness{0.60pt}\Line(168.00,66.00)(166.72,63.29)\Line(165.43,60.58)(164.15,57.87)\Line(162.86,55.16)(161.58,52.44)\Line(160.29,49.73)(159.01,47.02)\Line(157.73,44.31)(156.44,41.60)\Line(155.16,38.89)(153.87,36.18)\Line(152.59,33.47)(151.30,30.75)\Line(150.02,28.04)(150.00,28.00)}%
+\put(150.00,28.00){\circle{4.0}}%
+{\linethickness{0.60pt}\Line(168.00,66.00)(169.28,63.29)\Line(170.57,60.58)(171.85,57.87)\Line(173.14,55.16)(174.42,52.44)\Line(175.71,49.73)(176.99,47.02)\Line(178.27,44.31)(179.56,41.60)\Line(180.84,38.89)(182.13,36.18)\Line(183.41,33.47)(184.70,30.75)\Line(185.98,28.04)(186.00,28.00)}%
+\put(186.00,28.00){\circle{4.0}}%
+\midbar{254.00}{66.00}{238.00}{28.00}%
+\put(238.00,28.00){\circle*{5.0}}%
+\midbar{254.00}{66.00}{270.00}{28.00}%
+\put(270.00,28.00){\circle*{5.0}}%
+\midbar{306.00}{66.00}{306.00}{28.00}%
+\put(306.00,28.00){\circle*{5.0}}%
+{\linethickness{0.60pt}\Line(362.00,66.00)(360.72,63.29)\Line(359.43,60.58)(358.15,57.87)\Line(356.86,55.16)(355.58,52.44)\Line(354.29,49.73)(353.01,47.02)\Line(351.73,44.31)(350.44,41.60)\Line(349.16,38.89)(347.87,36.18)\Line(346.59,33.47)(345.30,30.75)\Line(344.02,28.04)(344.00,28.00)}%
+\put(344.00,28.00){\circle{4.0}}%
+{\linethickness{0.60pt}\Line(362.00,66.00)(363.28,63.29)\Line(364.57,60.58)(365.85,57.87)\Line(367.14,55.16)(368.42,52.44)\Line(369.71,49.73)(370.99,47.02)\Line(372.27,44.31)(373.56,41.60)\Line(374.84,38.89)(376.13,36.18)\Line(377.41,33.47)(378.70,30.75)\Line(379.98,28.04)(380.00,28.00)}%
+\put(380.00,28.00){\circle{4.0}}%
+\put(212.00,138.00){\circle*{7.0}}%
+\put(118.00,103.00){\circle*{7.0}}%
+\put(306.00,103.00){\circle*{7.0}}%
+\put(68.00,66.00){\circle*{7.0}}%
+\put(168,66){\sqmark{8pt}}%
+\put(254.00,66.00){\circle*{7.0}}%
+\put(306.00,66.00){\circle*{7.0}}%
+\put(362,66){\sqmark{8pt}}%
+\cpl{226.0}{146.0}{root}%
+\cpl{180.0}{66.0}{$\widetilde b=b$}%
+\cpl{374.0}{66.0}{$\widetilde b=b$}%
+\cpl{48.0}{12.0}{$\widetilde b=1$, $D_v=0$}%
+\put(236,12){\sqmark{8pt}}%
+\cpl{246.0}{12.0}{stopped vertex}%
+\end{picture}
+\caption{\normalsize The surrogate on a tree of depth three, drawn schematically. A terminal vertex has surrogate $1$. At a stopped vertex (square) the surrogate is the real number $b$ of that vertex, its wired escape at the center, so the branches below it (dashed) do not enter. Every other vertex applies the recursion to the surrogates of its children. The set of stopped vertices depends on the tree, the center and the radius, but not on $z$.}\label{fig:surrogate}
+\end{figure}
+
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}\normalsize
+\begin{picture}(424,119)%
+\fineline{30}{20}{207}{20}\fineline{30}{20}{30}{111}%
+\midbar{30}{20}{192}{92}\heavybar{30}{37}{192}{109}%
+{\linethickness{1.4pt}\Line(30.00,20.00)(35.78,21.61)\Line(39.15,22.54)(44.93,24.15)\Line(48.31,25.09)(54.09,26.69)\Line(57.46,27.63)(63.24,29.23)\Line(66.61,30.17)(72.39,31.78)\Line(75.77,32.71)(81.55,34.32)\Line(84.92,35.26)(90.70,36.86)\Line(94.07,37.80)(99.86,39.40)\Line(103.23,40.34)(109.01,41.95)\Line(112.38,42.88)(118.16,44.49)\Line(121.53,45.43)(127.32,47.03)\Line(130.69,47.97)(136.47,49.57)\Line(139.84,50.51)(145.62,52.12)\Line(148.99,53.05)(154.78,54.66)\Line(158.15,55.60)(163.93,57.20)\Line(167.30,58.14)(173.08,59.75)\Line(176.45,60.68)(182.24,62.29)\Line(185.61,63.22)(191.39,64.83)}%
+\put(148,20){\line(0,1){85}}%
+\put(148,89.45){\circle*{5}}%
+\put(148,52.78){\circle*{5}}%
+\cpt{19}{105}{$D_v$}\cpt{206}{9}{$b$}%
+\cpt{30}{9}{$0$}\cpt{148}{9}{$b_v$}%
+\heavybar{213}{102}{229}{102}%
+\cpl{233}{102}{stop at $t_1b+\delta$}%
+\midbar{213}{80}{229}{80}%
+\cpl{233}{80}{final allowance $t_1 b$}%
+{\linethickness{1.4pt}\Line(213.00,58.00)(219.00,58.00)\Line(222.50,58.00)(228.50,58.00)}%
+\cpl{233}{58}{initial allowance $t_0 b$}%
+\cpl{216}{32}{At a stop the final excess}%
+\cpl{216}{18}{is exactly $\delta$.}%
+\end{picture}
+\caption{\normalsize The perturbation at a vertex is bounded by the upper line. Increasing the relative allowance from $t_0$ to $t_1$ in steps of $Cr$ reduces the excess by the factor in \eqref{eq:q} at each update. Slopes and intercept are schematic.}\label{fig:cut}
+\end{figure}
+
+\begin{lemma}\label{lem:tail}
+Given any sufficiently small $t_0>0$, one can choose $t_1>t_0$ arbitrarily close to $t_0$ and then $\delta>0$ sufficiently small so that at every depth, for all sufficiently small $r$,
+\begin{equation}\label{eq:double}
+ \E\big[\exp\{e^{c/r}(D_v-t_1 b)_+\}\mid Z=d\big]\le2
+\end{equation}
+uniformly in $d$ and $\lambda\in I$. In particular the conditional probability of a stop is at most $2\exp(-\delta e^{c/r})$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:excess}We use two consequences of the subtraction of a relative allowance (Figure~\ref{fig:cut}). Write
+\[
+ X_v(t)=(D_v-t b)_+,\qquad Y=\sum_i X_i(t).
+\]
+Choose $1/l<q<1$. We claim, for $t_0\le t\le t_1$, that
+\begin{align}
+ X_v(t+Cr)&\le qY,\label{eq:q}\\
+ X_v(t)>0&\ \Longrightarrow\ s<\eta d,\label{eq:rare}
+\end{align}
+\phantomsection\label{def:eta}where $\eta>0$ can be chosen as small as needed before fixing $t_1-t_0$ and $\delta$.
+
+Indeed $E\le ts+Y$. Choose $a>0$ so small that $1/(l-r-a)\le q$ for all small $r$. For $Y\le a$, monotonicity in $E$ and subtraction give
+\[
+ H(s,E)-t b\le
+ \frac{(\lambda+ts)Y+s(1+t)r-t(1-t)s^2}
+ {(\lambda+s)(\lambda-r+(1-t)s-Y)}
+ \le qY+Cr b .
+\]
+For $Y>a$ use $D_v-t b\le t_1-t_0+\delta\le qa$. This proves \eqref{eq:q}. If $s\ge\eta d$ then \phantomsection\label{def:tau}$E\le\tau s$, where $\tau=t_1+\delta/\eta$. Choose $t_1-t_0,\delta$ and the upper bound on $r$ small enough that $\tau<1/2$ and
+\[
+ L(\tau-t_0)+(1+t_0)r\le t_0(1-\tau)\eta .
+\]
+Then $H(s,E)\le t_0 b$, proving \eqref{eq:rare}.
+
+Choose $q<\rho<1$ and write \phantomsection\label{def:theta}$\theta=q/\rho$. Given $Z=d$, the child subtrees are independent and their real escapes dominate copies of $b_L>0$. For any $\epsilon>0$ we may take $\eta$ so small that
+\begin{equation}\label{eq:smallS}
+ \Prob(s<\eta d\mid Z=d)
+ \le \left(e^{u\eta}\E e^{-u b_L}\right)^d\le\epsilon^d .
+\end{equation}
+First take $u$ large and then $\eta$ small. Fix $\epsilon$ so that $\epsilon^{1-\theta}2^\theta\le1$.
+
+Use the grid $u_h=t_0+hCr\le t_1$. At level zero of the grid, $X_v(t_0)\le t_1-t_0+\delta<\log2$. Induction gives
+\[
+ \E[\exp(\rho^{-h}X_v(u_h))\mid Z=d]\le2
+\]
+at every height in every wired tree. In fact, the expectation for the next grid point is at most
+\[
+ 1+\Prob(s<\eta d\mid Z=d)^{1-\theta}
+ \left(\E[\exp(\rho^{-h}Y)\mid Z=d]\right)^\theta
+ \le1+(\epsilon^{1-\theta}2^\theta)^d .
+\]
+Here \eqref{eq:q} bounds the exponential on the event in \eqref{eq:rare}. We then used H\"older's inequality and independence, with the inductive estimate averaged over each child's degree. At the terminal layer $X=0$. Take $h=\lfloor(t_1-t_0)/(Cr)\rfloor$. Since $X_v$ is nonincreasing in its argument and $\rho^{-h}\ge e^{c/r}$ for some $c>0$, this proves \eqref{eq:double}. At a stop $X_v(t_1)=\delta$.
+\end{proof}
+
+\begin{proposition}\label{prop:clip}
+\phantomsection\label{def:clipr}For $n\ge1$ take $r_n=c_*/\log(e+n)$ with $c_*>0$ sufficiently small. The surrogate of height $n$ constructed at any $\lambda\in I$ is bounded by two on its disk. At real $x$ in the disk,
+\[
+ \E[|\widetilde b_n(x)-b(T,x)|\mid Z=d]\le C e^{-a n}
+\]
+uniformly in the center and the degree $d$.
+\end{proposition}
+\begin{proof}
+Enlarge $I$ slightly inside $(1,m)$ to contain all real diameters. Compare first with the true wired value at $x$. At a stop the absolute error is at most one. Otherwise subtraction of the two fractions bounds the error by
+\[
+ \sum_{i=1}^{d}\frac{|\widetilde b_{n-1,i}(x)-b_{n-1,i}(x)|}
+ {x+\sum_{j\ne i} b_{n-1,j}(x)}.
+\]
+The denominator is independent of the numerator conditional on $d$. The expectation of its reciprocal is at most $C/d$ by splitting at half the expected number of siblings whose escape at the upper endpoint of the enlarged interval exceeds a fixed positive constant. \phantomsection\label{def:meanerr}It follows that for a fixed radius $r$ used at all heights, the maximum conditional mean error $e_h$ at height $h$ satisfies
+\[
+ e_h\le 2\exp(-\delta e^{c/r})+C e_{h-1},\qquad e_0=0.
+\]
+Choose $c_*$ so that $e^{c/r_n}\ge (e+n)^2$. This gives exponential accuracy at height $n$ even after the factor $(1+C)^n$. Add the error from Lemma~\ref{lem:wire}. No bound on the expected size of the tree was used.
+\end{proof}
+
+Since the real errors are bounded by one, the $L^p$ estimate follows by taking the $p$th root. The logarithmic upper bound of Theorem~\ref{thm:main} now follows from Lemma~\ref{lem:propagate}.
+
+\section{A lower bound from prescribed finite trees}\label{sec:lower}
+\leavevmode\phantomsection\label{def:running}Fix $k\le\lambda<m$ and $1\le p<\infty$. We prove the slightly stronger assertion
+\begin{equation}\label{eq:running}
+ \liminf_{J\to\infty}\frac{\max_{1\le j\le J} A_{j,p}(\lambda)}{B_J}>0,\qquad
+ B_J=\begin{cases}J&\lambda=1,\\ L_J&\lambda>1.\end{cases}
+\end{equation}
+Since $B_J$ increases to infinity, this implies the lower bounds of Theorem~\ref{thm:main}.
+
+\subsection{A nearly critical tree}
+\leavevmode\phantomsection\label{def:degrees}For $\lambda=1$ use a path, so each prescribed degree $d_i$ is one. Otherwise take $d>\lambda$ in the support, put $\alpha=\log(\lambda/k)/\log(d/k)$, and choose $d_i=d$ or $k$ according as $\lfloor i\alpha\rfloor-\lfloor(i-1)\alpha\rfloor$ is one or zero. Prescribe $d_i$ children at every vertex at distance $i-1$ from the root, for $1\le i\le n$. Put
+\[
+ a_0=1,\qquad a_i=\lambda^i/(d_1\cdots d_i).
+\]
+The $a_i$ are bounded above and below by positive constants and have a positive Ces\`aro mean $\bar a$. Indeed in the branching case $a_i=(d/k)^{\{i\alpha\}}$. This is periodic for rational $\alpha$. For irrational $\alpha$ use equidistribution of the fractional parts, which follows by summing the geometric series for each nonconstant Fourier character and approximating the Riemann integrable function by trigonometric polynomials from above and below.
+
+Figure~\ref{fig:degrees} shows the degrees and weights in one case.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}\normalsize
+\begin{picture}(436,156)%
+\fineline{32.00}{46.00}{418.00}{46.00}%
+\fineline{32.00}{46.00}{32.00}{140.00}%
+\fineline{29.00}{46.00}{32.00}{46.00}%
+\cpt{20.0}{46.0}{$1$}%
+\fineline{29.00}{91.00}{32.00}{91.00}%
+\cpt{20.0}{91.0}{$2$}%
+\fineline{29.00}{136.00}{32.00}{136.00}%
+\cpt{20.0}{136.0}{$3$}%
+{\linethickness{0.80pt}\Line(40.00,82.92)(44.00,82.92)\Line(47.00,82.92)(51.00,82.92)\Line(54.00,82.92)(58.00,82.92)\Line(61.00,82.92)(65.00,82.92)\Line(68.00,82.92)(72.00,82.92)\Line(75.00,82.92)(79.00,82.92)\Line(82.00,82.92)(86.00,82.92)\Line(89.00,82.92)(93.00,82.92)\Line(96.00,82.92)(100.00,82.92)\Line(103.00,82.92)(107.00,82.92)\Line(110.00,82.92)(114.00,82.92)\Line(117.00,82.92)(121.00,82.92)\Line(124.00,82.92)(128.00,82.92)\Line(131.00,82.92)(135.00,82.92)\Line(138.00,82.92)(142.00,82.92)\Line(145.00,82.92)(149.00,82.92)\Line(152.00,82.92)(156.00,82.92)\Line(159.00,82.92)(163.00,82.92)\Line(166.00,82.92)(170.00,82.92)\Line(173.00,82.92)(177.00,82.92)\Line(180.00,82.92)(184.00,82.92)\Line(187.00,82.92)(191.00,82.92)\Line(194.00,82.92)(198.00,82.92)\Line(201.00,82.92)(205.00,82.92)\Line(208.00,82.92)(212.00,82.92)\Line(215.00,82.92)(219.00,82.92)\Line(222.00,82.92)(226.00,82.92)\Line(229.00,82.92)(233.00,82.92)\Line(236.00,82.92)(240.00,82.92)\Line(243.00,82.92)(247.00,82.92)\Line(250.00,82.92)(254.00,82.92)\Line(257.00,82.92)(261.00,82.92)\Line(264.00,82.92)(268.00,82.92)\Line(271.00,82.92)(275.00,82.92)\Line(278.00,82.92)(282.00,82.92)\Line(285.00,82.92)(289.00,82.92)\Line(292.00,82.92)(296.00,82.92)\Line(299.00,82.92)(303.00,82.92)\Line(306.00,82.92)(310.00,82.92)\Line(313.00,82.92)(317.00,82.92)\Line(320.00,82.92)(324.00,82.92)\Line(327.00,82.92)(331.00,82.92)\Line(334.00,82.92)(338.00,82.92)\Line(341.00,82.92)(345.00,82.92)\Line(348.00,82.92)(352.00,82.92)\Line(355.00,82.92)(359.00,82.92)\Line(362.00,82.92)(366.00,82.92)\Line(369.00,82.92)(373.00,82.92)\Line(376.00,82.92)(380.00,82.92)\Line(383.00,82.92)(387.00,82.92)\Line(390.00,82.92)(394.00,82.92)\Line(397.00,82.92)(401.00,82.92)\Line(404.00,82.92)(408.00,82.92)}%
+\cpl{424.0}{82.9}{$\bar a$}%
+\cpl{40.0}{148.0}{$a_i$}%
+\put(40.00,91.00){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(40.00,18)(40.00,23)}%
+\put(49.49,61.00){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(49.49,18)(49.49,34)}%
+\put(58.97,121.00){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(58.97,18)(58.97,23)}%
+\put(68.46,81.00){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(68.46,18)(68.46,34)}%
+\put(77.95,54.33){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(77.95,18)(77.95,34)}%
+\put(87.44,107.67){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(87.44,18)(87.44,23)}%
+\put(96.92,72.11){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(96.92,18)(96.92,34)}%
+\put(106.41,48.41){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(106.41,18)(106.41,34)}%
+\put(115.90,95.81){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(115.90,18)(115.90,23)}%
+\put(125.38,64.21){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(125.38,18)(125.38,34)}%
+\put(134.87,127.42){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(134.87,18)(134.87,23)}%
+\put(144.36,85.28){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(144.36,18)(144.36,34)}%
+\put(153.85,57.19){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(153.85,18)(153.85,34)}%
+\put(163.33,113.37){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(163.33,18)(163.33,23)}%
+\put(172.82,75.92){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(172.82,18)(172.82,34)}%
+\put(182.31,50.94){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(182.31,18)(182.31,34)}%
+\put(191.79,100.89){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(191.79,18)(191.79,23)}%
+\put(201.28,67.59){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(201.28,18)(201.28,34)}%
+\put(210.77,134.18){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(210.77,18)(210.77,23)}%
+\put(220.26,89.79){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(220.26,18)(220.26,34)}%
+\put(229.74,60.19){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(229.74,18)(229.74,34)}%
+\put(239.23,119.38){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(239.23,18)(239.23,23)}%
+\put(248.72,79.92){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(248.72,18)(248.72,34)}%
+\put(258.21,53.62){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(258.21,18)(258.21,34)}%
+\put(267.69,106.23){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(267.69,18)(267.69,23)}%
+\put(277.18,71.15){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(277.18,18)(277.18,34)}%
+\put(286.67,47.77){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(286.67,18)(286.67,34)}%
+\put(296.15,94.54){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(296.15,18)(296.15,23)}%
+\put(305.64,63.36){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(305.64,18)(305.64,34)}%
+\put(315.13,125.72){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(315.13,18)(315.13,23)}%
+\put(324.62,84.15){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(324.62,18)(324.62,34)}%
+\put(334.10,56.43){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(334.10,18)(334.10,34)}%
+\put(343.59,111.86){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(343.59,18)(343.59,23)}%
+\put(353.08,74.91){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(353.08,18)(353.08,34)}%
+\put(362.56,50.27){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(362.56,18)(362.56,34)}%
+\put(372.05,99.54){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(372.05,18)(372.05,23)}%
+\put(381.54,66.70){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(381.54,18)(381.54,34)}%
+\put(391.03,132.39){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(391.03,18)(391.03,23)}%
+\put(400.51,88.59){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(400.51,18)(400.51,34)}%
+\put(410.00,59.40){\circle*{4.0}}%
+{\linethickness{2.2pt}\Line(410.00,18)(410.00,34)}%
+\cpt{40.0}{8.0}{$1$}%
+\cpt{125.4}{8.0}{$10$}%
+\cpt{220.3}{8.0}{$20$}%
+\cpt{315.1}{8.0}{$30$}%
+\cpt{410.0}{8.0}{$40$}%
+\cpt{16.0}{26.0}{$d_i$}%
+\cpl{424.0}{8.0}{$i$}%
+\end{picture}
+\caption{\normalsize Prescribed degrees for $\lambda=2$, $k=1$, $d=3$, so that $\alpha=\log2/\log3$. Bottom: the degree $d_i$ at level $i$, a tall bar for $3$ and a short bar for $1$. Top: the weights $a_i=2^i/(d_1\cdots d_i)=3^{\{i\alpha\}}$. They stay in $[1,3)$, and the dashed line is their Ces\`aro mean $\bar a=2/\log3$.}\label{fig:degrees}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:profile}Set $z=\lambda(1+w/n)$. If every terminal at depth $n$ is assigned the same function $U(w)$, the value at distance $h$ from the root has reciprocal
+\begin{equation}\label{eq:Fh}
+ F_h(w)=\sum_{i=h}^{n-1}\frac{a_i}{a_h}(1+w/n)^{i-h}
+   +\frac{a_n}{a_h}(1+w/n)^{n-h}\frac{1}{U(w)} .
+\end{equation}
+This follows from $F_h=1+(z/d_{h+1})F_{h+1}$. Suppose $U$ is holomorphic on $|w|\le20$, $U(0)>0$, and both $|U|$ and $1/|U|$ are uniformly bounded there, even if $U$ depends on $n$. \phantomsection\label{def:Phi}Then
+\begin{equation}\label{eq:Phi}
+ \frac{F_0(w)}{n}\longrightarrow\bar a\Phi(w),
+ \qquad \Phi(w)=\int_0^1 e^{tw}\,\dd t=\frac{e^w-1}{w},
+ \qquad \Phi(0)=1
+\end{equation}
+uniformly on $|w|\le 10$. To see this, replace $(1+w/n)^i$ by $e^{iw/n}$ with error $O(1/n)$ for $0\le i\le n$, where $i$ denotes the integer index. Summation by parts uses $\max_{h\le n}|\sum_{i<h}(a_i-\bar a)|=o(n)$. The remaining Riemann sums converge uniformly. For every $8\le R\le9$, the contour encloses just the two zeros $\pm2\pi\mathrm i$ of $\Phi$ of smallest modulus. Hence
+\begin{equation}\label{eq:obstruction}
+ \frac1{2\pi\mathrm i}\int_{|w|=R}\frac{w}{\bar a\Phi(w)}\,\dd w
+ =-\frac{8\pi^2}{\bar a}.
+\end{equation}
+The factor $w$ is needed. Without it the two residues cancel (Figure~\ref{fig:poles}).
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}\normalsize
+\begin{picture}(424,159)%
+\put(105,79){{\linethickness{1.1pt}\circle{95.2}}}%
+\fineline{33}{79}{177}{79}\fineline{105}{4}{105}{154}%
+\cpl{180}{79}{$\Re w$}\cpl{114}{146}{$\Im w$}%
+\put(105,114.19){\circle*{5}\circle{9}}%
+\put(105,43.81){\circle*{5}\circle{9}}%
+\put(105,149.37){\circle*{3.5}}\put(105,8.63){\circle*{3.5}}%
+\cpt{89}{114.19}{$2\pi\mathrm i$}\cpt{89}{43.81}{$-2\pi\mathrm i$}%
+\cpt{81}{149.37}{$4\pi\mathrm i$}\cpt{81}{8.63}{$-4\pi\mathrm i$}%
+\cpt{98}{86}{$0$}%
+\midbar{222}{122}{234}{122}%
+\cpl{239}{122}{circle $|w|=8.5$}%
+\put(228,99){\circle*{5}\circle{9}}%
+\cpl{239}{99}{first two zeros of $\Phi$}%
+\cpl{222}{70}{$\displaystyle\operatorname{Res}_{w=\pm2\pi\mathrm i}%
+              \frac{w}{\Phi(w)}=-4\pi^2$}%
+\cpl{222}{36}{Both residues have the same sign.}%
+\end{picture}
+\caption{\normalsize Zeros of the limiting reciprocal profile $\Phi(w)=(e^w-1)/w$. Every circle of radius between 8 and 9 encloses just the first conjugate pair. Multiplication by $w$ makes the two residues add in \eqref{eq:obstruction}.}\label{fig:poles}
+\end{figure}
+
+\subsection{Separating the contour from intermediate zeros}
+We will allow the terminal functions to differ slightly. The following observation ensures that a small difference does not have an uncontrolled effect on the chosen contour.
+
+\begin{lemma}\label{lem:circles}
+\phantomsection\label{def:Rn}Under the hypotheses on $U$, there is $R_n\in[8,9]$ such that simultaneously for $0\le h\le n$,
+\[
+ n^{-C}\le |F_h(w)|\le C(n+1)\qquad (|w|=R_n)
+\]
+for all large $n$, with $C$ independent of $n$.
+\end{lemma}
+\begin{proof}
+Each function $f=F_h/(n-h+1)$ is bounded in modulus by a common $M$ on $|w|\le20$, and $f(0)\ge c>0$. Remove all its zeros $\zeta$ of modulus at most $12$ by dividing by the factors
+\[
+ \frac{20(w-\zeta)}{400-\overline\zeta w}.
+\]
+\phantomsection\label{def:g}The quotient $g$ remains bounded by $M$ by the maximum principle and $|g(0)|\ge c$. Since each factor at zero has modulus at most $3/5$, there are at most $\log(M/c)/\log(5/3)$ zeros counted with multiplicity. The function $\log(2M/|g|)$ is positive and harmonic in $|w|<12$. Harnack's inequality bounds it uniformly for $|w|\le9$. Across all $h$ there are $O(n)$ removed zeros. Exclude intervals of radius $n^{-2}$ around their moduli and choose $R_n$ in the remainder of $[8,9]$. Every removed factor is then at least $c' n^{-2}$ in modulus on the circle. Multiplication proves the bounds.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:pairs}For arbitrary terminal functions, represent the response at every vertex by a pair of holomorphic functions $P_v,Q_v$. At a terminal take $(P_v,Q_v)=(U_v,1)$. At a parent set
+\begin{equation}\label{eq:PQ}
+ P_v=\sum_i P_i\prod_{j\ne i}Q_j,\qquad
+ Q_v=z\prod_i Q_i+P_v.
+\end{equation}
+\phantomsection\label{def:response}Thus the root response is $P/Q$ wherever defined. There is no division in this construction. Let $N$ denote the number of vertices of the prescribed tree including its terminals.
+
+\begin{lemma}\label{lem:robust}
+Suppose $\sup_{|w|\le20}|U_v(w)-U(w)|\le e^{-n^2}$ at every terminal. On $|w|\le20$,
+$\max(|P|,|Q|)\le e^{CN}$. On the circle of Lemma~\ref{lem:circles},
+\begin{equation}\label{eq:robust}
+ |Q|\ge \exp(-CN\log n),\qquad
+ \left|P/Q-1/F_0\right|\le e^{-n^2/2}
+\end{equation}
+for all sufficiently large $n$. On a path with one terminal the choice $U=U_v$ gives the better bounds $P=U$, $Q=U F_0$, $|Q|\ge c n$ on the circle and $\max(|P|,|Q|)\le C(n+1)$ on the disk.
+\end{lemma}
+\begin{proof}
+The disk bound follows by multiplying $\max(1,|P_i|,|Q_i|)$ over children in \eqref{eq:PQ} and paying a bounded factor per vertex. For the common terminal function the denominator at each update is $z+d_{h+1}/F_{h+1}=d_{h+1}F_h/F_{h+1}$. Its modulus is at least $n^{-C_1}$ on the circle. If the perturbation of each child is at most $n^{-C_1}/(2d)$, the denominator remains at least $n^{-C_1}/2$. Subtracting the two update fractions then bounds the new error by $n^{C_2}$ times the largest child error. Here one can use $d=1$ for a path. Induction is valid since $n^{C_2 n}e^{-n^2}\le e^{-n^2/2}$. Multiplying all the perturbed denominators gives $Q$, proving \eqref{eq:robust}. The path formulas follow directly from \eqref{eq:Fh}; for the lower bound use \eqref{eq:Phi} on $8\le|w|\le9$.
+\end{proof}
+
+\subsection{Random Taylor polynomials at the terminals}\label{sec:jets}
+\leavevmode\lower4pt\hbox{\phantomsection\label{def:xi}}For fixed $\lambda$, write $\xi_j(T)=(\partial_\lambda^j b_\lambda)(T)/j!$ using measurable representatives of the $L^p$ derivatives. Their formal series satisfy the escape recursion almost surely, to every finite order. Indeed one can take the derivatives first in every finite $L^q$, where they agree under the inclusions between these spaces. Conditional on each finite root degree, H\"older's inequality justifies the product rule applied to the identity $b(\lambda+s)=s$. The constant term of $\lambda+s$ is positive, so formal division is unique. Intersect the full-measure events over all finite orders and all existing vertices.
+
+\leavevmode\phantomsection\label{def:KJ}Suppose \eqref{eq:running} fails along a sequence $J\to\infty$. Put $K_J=\max_{1\le j\le J} A_{j,p}(\lambda)=o(B_J)$ and $n=\lfloor\gamma B_J\rfloor$, where $\gamma>0$ will be fixed small. For a random subtree form the polynomial
+\[
+ U_T(w)=\sum_{j=0}^J \xi_j(T)(\lambda w/n)^j .
+\]
+The sum of the $L^p$ norms of its nonconstant terms, each maximized on $|w|\le40$, is at most $\sum_{j=1}^J(40\lambda K_J/n)^j=o(1)$. Since $b_\lambda>0$ almost surely, there is $b_*>0$ for which, with probability at least $1/2$ for all large $J$,
+\begin{equation}\label{eq:good}
+ U_T(0)\ge 2b_*,\qquad \sup_{|w|\le40}|U_T(w)-U_T(0)|\le b_* .
+\end{equation}
+All polynomials here satisfying \eqref{eq:good} are bounded by two and bounded away from zero.
+
+In the branching case these good polynomials can be grouped into at most $\exp(C n^4)$ classes, each of diameter at most $e^{-n^2}$ on $|w|\le20$. Indeed the coefficients in powers of $w/40$ have modulus at most two by Cauchy's estimate. On the smaller disk truncate after $\lceil 4n^2\rceil$ terms, appending zeros if necessary, and partition the real coefficients into intervals of length $e^{-2n^2}$. The geometric tail and the rounding errors give the claimed diameter for large $n$. A single class has probability at least $\exp(-C' n^4)$. Choose a representative $U$ in that class.
+
+\leavevmode\phantomsection\label{def:event}Let $\mathcal E$ be the event that the finite degrees have been prescribed as above and all terminal subtrees lie in that class. For the path case take only \eqref{eq:good} at the unique terminal and use its polynomial itself for $U$. Independence gives
+\begin{equation}\label{eq:prob-prefix}
+ \Prob(\mathcal E)\ge
+ \begin{cases}
+  \tfrac12\Prob(Z=1)^n&\lambda=1,\\
+  \exp(-C n^4 N)&\lambda>1.
+ \end{cases}
+\end{equation}
+For $\lambda>1$, $N\le C d^n$. Choose $\gamma$ so small that $n^4 N=o(J)$ in this case. For $\lambda=1$ choose $\gamma$ so that $\gamma|\log\Prob(Z=1)|<(\log2)/4$.
+
+\leavevmode\phantomsection\label{def:root}At the root the polynomial $V=U_T$ has $\|\sup_{|w|\le20}|V|\|_p\le2$ for all large $J$ by the same geometric estimate. By Markov's inequality a tree can be chosen in $\mathcal E$ on which the formal identities hold and
+\[
+ \sup_{|w|\le20}|V|\le 4\Prob(\mathcal E)^{-1/p}.
+\]
+Apply \eqref{eq:PQ} to its actual terminal polynomials. The holomorphic function $QV-P$ has a zero of order at least $J+1$ at zero. On $|w|\le20$ its modulus is bounded by $\exp(o(J))$ in the branching case, by Lemma~\ref{lem:robust} and \eqref{eq:prob-prefix}. On a path it is at most $C(n+1)\exp(J(\log2)/4)$. The maximum principle applied after dividing by $w^{J+1}$ gains a factor $2^{-J-1}$ on $|w|\le10$. On the selected circle division by $Q$ costs at most $\exp(o(J))$ in the branching case and $1/(cn)$ on a path. Therefore
+\[
+ \sup_{|w|=R_n}\left|n V(w)-\frac1{\bar a\Phi(w)}\right|\longrightarrow0
+\]
+by Lemma~\ref{lem:robust} and \eqref{eq:Phi}. Integrating after multiplication by $w$ contradicts \eqref{eq:obstruction}, since $V$ is a polynomial. This proves \eqref{eq:running} and completes the proof of Theorem~\ref{thm:main}.
+
+Notice that no holomorphic extension of the infinite escape probability was assumed. We compared only finite Taylor polynomials. The lower bound uses the norm on the space of trees and does not establish divergence of the Taylor series for almost every individual tree.
+
+\section{Speed and harmonic dimension}\label{sec:scalar}
+Here we show how the approximants pass through two scalar formulas. We include the details near bias one, where a denominator can be arbitrarily small. Fix $I=[l,L]\subset(0,m)$ as before and use a slightly larger real interval for estimates involving real diameters.
+
+\subsection{Two formulas}
+\leavevmode\phantomsection\label{def:pairweight}For independent trees let $b,x$ be their escapes, and let $s$ be the sum of the child escapes in the first tree. Write
+\begin{equation}\label{eq:pair}
+ \Delta=\lambda-(1-b)(1-x),\qquad
+ W=\frac{\lambda b x}{\Delta},\qquad F=\log(\lambda+s).
+\end{equation}
+For $\lambda<1$ comparison with a ray gives $b,x\ge1-\lambda$. Consequently $\Delta\ge\lambda\max(b,x)$ for all positive transient biases. In particular $0<W\le\min(b,x)$. The harmonic dimension formula of Lin and Rousselin, in the form of~\cite{shmalo}, gives
+\begin{equation}\label{eq:dim}
+ d(\lambda)=\E[W F]/\E W .
+\end{equation}
+\leavevmode\phantomsection\label{def:wb}For clarity, the stationary density relative to the tree law is proportional to $w(b)=\E_x W$. To check stationarity, follow child $i$ with probability $b_i/s$ and use $W=xs/(\lambda-1+x+s)$. For an incoming child of escape $y$, the resulting unnormalized density is
+\[
+ y\sum_{d\ge1}\Prob(Z=d)d\,\E\frac{x}{\lambda-1+y+x+S_{d-1}}
+ =y\,\E\frac{S_Z}{\lambda-1+y+S_Z}=w(y),
+\]
+where $S_j$ is the sum of $j$ independent escapes, independent of $x,Z$. This uses exchangeability and nonnegativity, so also applies to infinite mean. The invariant ray process is ergodic. Indeed the conditional probabilities of an invariant event given the tree and the first $n$ choices are the same function of the successive subtrees. They form a stationary bounded martingale, hence agree almost surely. All children have positive selection probability, and the invariant density is positive. On $Z\ge2$ equality on two independent child trees forces the function to be constant, so martingale convergence proves ergodicity. The information increment $-\log(b_i/s)=F+\log b-\log b_i$ has the last two terms integrable by $w(b)\le b$, and their means cancel. The ergodic theorem and the cylinder formula for local dimension yield \eqref{eq:dim}. The log moment ensures integrability of $F$.
+
+We also use the speed formula \eqref{eq:speed} of Section~\ref{sec:speedformula}.
+
+\subsection{Uniform real errors}
+In both formulas use wired escapes of depth $n$, with child sum $s_n$ for $F_n$. All four expectations, $\E[WF]$, $\E W$, $M_+$ and $M_-$, have error $O(e^{-a n})$ on the enlarged real interval, possibly with a smaller $a>0$. For $W$ we have
+\[
+ 0\le\partial_b W=\lambda x(\lambda-1+x)/\Delta^2\le 1
+\]
+since $\partial_b W\le W/b$, and similarly for $x$. Thus Lemma~\ref{lem:wire} controls the difference of weights even after multiplication by $|F_n|\le C+\log Z$, by conditioning on the degree.
+
+\leavevmode\phantomsection\label{def:Sd}Here and below an elementary estimate handles random sums. Suppose $S_d$ is a sum of $d$ independent real escapes and $\widehat S_d$ the matching sum of mutually independent approximations in $[0,1]$ with individual mean errors at most $C e^{-a n}$. With probability at least $1-C e^{-c d}$, $S_d\ge c d$ by a binomial estimate at the upper endpoint of the enlarged interval. Then
+\[
+ \E|\log(\lambda+\widehat S_d)-\log(\lambda+S_d)|\le C'e^{-a'n}
+\]
+uniformly in $d$. Indeed for $d\le e^{an/2}$ use Lipschitz constant $1/l$ with $l$ decreased to the enlarged lower endpoint if needed. For larger $d$, on $S_d\ge c d$ and $\widehat S_d\ge c d/2$ use $2/(cd)$. For wired sums $\widehat S_d\ge S_d$, so the exceptional contribution is at most $(C+\log d)C e^{-cd}$. For the stopped approximants used below we give the additional tail bound below.
+
+\leavevmode\phantomsection\label{def:G}For the speed factor write $G(S)=S/(\lambda-1+S)$. On the wired sums $S_n\ge S$,
+\[
+ |G(S_n)-G(S)|\le
+ \frac{|\lambda-1|}{\lambda-1+S}\frac{|S_n-S|}{\lambda-1+S_n}.
+\]
+The first factor is at most one since $S\ge2(1-\lambda)$ when $\lambda<1$. The second denominator is bounded below by $c/(n+1)$ on $I$. For $\lambda\ge1+1/n$ use $\lambda-1$. Otherwise compare each wired escape with the path value $(\sum_{j=0}^n\lambda^j)^{-1}\ge 1/(e(n+1))$ and use the bound by $S_n/2$. Conditional expectation and the finite mean give exponential accuracy.
+
+\subsection{Disks of inverse depth}
+\leavevmode\phantomsection\label{def:Deltan}Use the wired functions of Proposition~\ref{prop:basic}. Their relative perturbations can be made uniformly as small as desired by decreasing the constant in the disk radius. The real pair denominator $\Delta_n\ge\lambda\max(b_n,x_n)$ is also at least $c/(n+1)$ by the same path comparison and the inequality $\Delta_n\ge\lambda-1$. Its perturbation is at most
+\[
+ |z-\lambda|+e_n(b_n+x_n)+e_n^2 b_n x_n
+\]
+with $e_n$ the relative error bound in Proposition~\ref{prop:basic}. This can be made at most half the real denominator. The same conclusion holds for the speed denominator by its two lower bounds. All the resulting complex weights are bounded uniformly. For the logarithm use the branch real at the center and $|F_n(z)|\le C+\log Z$, since the relative change of $\lambda+s_n$ stays below $1/2$.
+
+\subsection{Logarithmic disks above bias one}
+\leavevmode\phantomsection\label{def:a0}Use the stopped surrogates of Proposition~\ref{prop:clip}. Choose $t_0,t_1,\delta$ small enough that $\widetilde\Delta$ stays within half of $\Delta_n\ge l-1$ at every point of each disk. This makes the pair weight holomorphic and uniformly bounded. For the logarithm and the speed factor one more stopping test is convenient. Conditional on the count $d$ of terms in the sum, let $s$ be the wired sum at the center and $E$ the sum of its perturbation bounds. Put $a_0=l-1>0$. If
+\[
+ E+r>(a_0+s)/2,
+\]
+replace the logarithm, or the speed factor $G$, by its constant real wired value at the center. Else use the surrogate sum. The test is fixed throughout the disk. The resulting functions are holomorphic with bounds $C+\log d$ and $C$, respectively.
+
+The probability of this further stop is at most $C\exp(-c'e^{c/r})$, uniformly in $d$. To see this, choose $t_1<1/4$, take $r<a_0/4$ and $\delta<\eta/4$ with $\eta$ from \eqref{eq:smallS}. At a further stop one must have both $s<\eta d$ and $\sum_i X_i(t_1)>a_0/4$. Apply Cauchy--Schwarz to the two indicators, using \eqref{eq:smallS} and Markov's inequality with \eqref{eq:double}. The bound is
+\[
+ (2\epsilon)^{d/2}\exp(-a_0 e^{c/r}/8),
+\]
+where we can require $\epsilon<1/2$. The additional real error due to this test is negligible after averaging, using the log moment for the logarithm.
+
+The surrogate sums in the real error estimate for the logarithm have independent terms in $[0,1]$. On real diameters their means are bounded below by a common positive constant for all sufficiently large $n$ by Proposition~\ref{prop:clip}. Therefore $\Prob(\widehat S_d<c d/2)\le C e^{-c'd}$ after decreasing $c$ if needed, by the bounded-variable lower tail estimate. This completes the real error bound in the stopped case. The speed factor is Lipschitz on the nonnegative real axis uniformly for $\lambda\in I\subset(1,m)$, so its mean error follows directly from Proposition~\ref{prop:clip} and $m<\infty$. For the product of the weight and the logarithm, condition on $Z$ as in the wired estimate. The stopped weight has bounded real partial derivatives on the whole real square at these biases.
+
+\subsection{Completion of the scalar estimates}
+The preceding bounds permit integration on the disks by dominated convergence and Cauchy's formula. The true denominators are continuous on real compact intervals by uniform approximation, and have positive minima there. Their approximants therefore have a common positive lower bound at the centers for large $n$. Since they are uniformly bounded on the disks, Cauchy's estimate keeps them away from zero after shrinking the radii by a fixed factor. Apply Lemma~\ref{lem:propagate} to each quotient.
+
+The argument for $d$ on $[0,k)$ in~\cite[Section~5]{shmalo} also follows from these estimates. On compact subintervals of $(0,k)$ the disks in the proof of Theorem~\ref{thm:sup} have a common positive radius, which we take so small that the speed denominator changes by less than half of its value, and $b_n\ge 1-\lambda/k$ at the center. Thus both $\Delta_n$ and the speed denominator are bounded below by positive constants at the centers. The same relative perturbation estimates give fixed disks for the four expectations and hence for both quotients.
+
+\begin{lemma}\label{lem:lowbias}
+For a leafless law with $1<m<\infty$, formula \eqref{eq:speed} for the speed holds for every $\lambda\in(0,m)$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:pi1}Put $\pi_1=\Prob(Z=1)$. By~\cite[Theorem~1.1]{aide} the formula holds on $(\pi_1,m)$, so we may assume $\pi_1>0$. Then $k=1$, and $\pi_1<1$ since $m>1$. We have just seen that $M_-/M_+$ is real analytic on $(0,1)$. It is enough to prove the same for the speed, since the two functions agree on the nonempty interval $(\pi_1,1)$.
+
+Let $0<l<L<1$ and $\lambda\in[l,L]$. At a vertex with $d$ children the walk moves away from the root with probability $d/(\lambda+d)\ge1/(1+L)>1/2$. In every tree its distance from the root therefore dominates a nearest-neighbor walk on $\mathbb Z$ with positive drift. Call a time $n\ge1$ a regeneration time if the walk is then at a level it has not reached before, and never goes below that level afterwards. When the walk reaches a new level, the tree beyond its position is unexplored, and with probability at least $1-L$ the walk never goes below this level. By the domination, the probability that it first goes below the level after exactly $n$ further steps is at most $Ce^{-an}$. In that case at most $n$ further levels have been seen, and the time needed to reach the next new level again has an exponential tail. The number of attempts has a geometric tail. Hence, with $C,a>0$ depending only on $l,L$, the time $\tau$ between two consecutive regenerations after the first one satisfies $\Prob(\tau>n)\le Ce^{-an}$. Here the walk is conditioned never to visit the parent of its position at the first of the two times. This event has probability at least $1-L$, so the conditioning changes only $C$.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}\normalsize
+\begin{picture}(440,158)%
+\fineline{34.00}{26.00}{412.00}{26.00}%
+\fineline{34.00}{26.00}{34.00}{146.00}%
+\fineline{34.00}{23.00}{34.00}{26.00}%
+\cpt{34.0}{14.0}{$0$}%
+\fineline{108.00}{23.00}{108.00}{26.00}%
+\cpt{108.0}{14.0}{$20$}%
+\fineline{182.00}{23.00}{182.00}{26.00}%
+\cpt{182.0}{14.0}{$40$}%
+\fineline{256.00}{23.00}{256.00}{26.00}%
+\cpt{256.0}{14.0}{$60$}%
+\fineline{330.00}{23.00}{330.00}{26.00}%
+\cpt{330.0}{14.0}{$80$}%
+\fineline{404.00}{23.00}{404.00}{26.00}%
+\cpt{404.0}{14.0}{$100$}%
+\fineline{31.00}{26.00}{34.00}{26.00}%
+\cpt{22.0}{26.0}{$0$}%
+\fineline{31.00}{40.74}{34.00}{40.74}%
+\cpt{22.0}{40.7}{$5$}%
+\fineline{31.00}{55.47}{34.00}{55.47}%
+\cpt{22.0}{55.5}{$10$}%
+\fineline{31.00}{70.21}{34.00}{70.21}%
+\cpt{22.0}{70.2}{$15$}%
+\fineline{31.00}{84.95}{34.00}{84.95}%
+\cpt{22.0}{84.9}{$20$}%
+\fineline{31.00}{99.68}{34.00}{99.68}%
+\cpt{22.0}{99.7}{$25$}%
+\fineline{31.00}{114.42}{34.00}{114.42}%
+\cpt{22.0}{114.4}{$30$}%
+\fineline{31.00}{129.16}{34.00}{129.16}%
+\cpt{22.0}{129.2}{$35$}%
+{\linethickness{0.90pt}\polyline(34.00,26.00)(37.70,28.95)(41.40,31.89)(45.10,34.84)(48.80,31.89)(52.50,34.84)(56.20,31.89)(59.90,34.84)(63.60,37.79)(67.30,40.74)(71.00,37.79)(74.70,34.84)(78.40,37.79)(82.10,34.84)(85.80,31.89)(89.50,28.95)(93.20,31.89)(96.90,28.95)(100.60,31.89)(104.30,34.84)(108.00,37.79)(111.70,40.74)(115.40,43.68)(119.10,46.63)(122.80,49.58)(126.50,52.53)(130.20,55.47)(133.90,52.53)(137.60,55.47)(141.30,52.53)(145.00,55.47)(148.70,58.42)(152.40,61.37)(156.10,58.42)(159.80,55.47)(163.50,52.53)(167.20,55.47)(170.90,52.53)(174.60,55.47)(178.30,52.53)(182.00,55.47)(185.70,52.53)(189.40,55.47)(193.10,58.42)(196.80,55.47)(200.50,58.42)(204.20,61.37)(207.90,64.32)(211.60,61.37)(215.30,64.32)(219.00,67.26)(222.70,70.21)(226.40,73.16)(230.10,70.21)(233.80,73.16)(237.50,70.21)(241.20,73.16)(244.90,70.21)(248.60,67.26)(252.30,70.21)(256.00,73.16)(259.70,76.11)(263.40,79.05)(267.10,82.00)(270.80,84.95)(274.50,82.00)(278.20,84.95)(281.90,82.00)(285.60,84.95)(289.30,82.00)(293.00,79.05)(296.70,76.11)(300.40,79.05)(304.10,82.00)(307.80,84.95)(311.50,87.89)(315.20,90.84)(318.90,93.79)(322.60,90.84)(326.30,93.79)(330.00,96.74)(333.70,93.79)(337.40,96.74)(341.10,99.68)(344.80,102.63)(348.50,105.58)(352.20,108.53)(355.90,111.47)(359.60,114.42)(363.30,117.37)(367.00,120.32)(370.70,123.26)(374.40,126.21)(378.10,123.26)(381.80,120.32)(385.50,123.26)(389.20,126.21)(392.90,129.16)(396.60,132.11)(400.30,135.05)(404.00,138.00)}%
+\put(37.70,28.95){\circle*{5.0}}%
+\put(115.40,43.68){\circle*{5.0}}%
+\put(119.10,46.63){\circle*{5.0}}%
+\put(122.80,49.58){\circle*{5.0}}%
+\put(126.50,52.53){\circle*{5.0}}%
+\put(219.00,67.26){\circle*{5.0}}%
+\put(259.70,76.11){\circle*{5.0}}%
+\put(311.50,87.89){\circle*{5.0}}%
+\put(315.20,90.84){\circle*{5.0}}%
+\put(341.10,99.68){\circle*{5.0}}%
+\put(344.80,102.63){\circle*{5.0}}%
+\put(348.50,105.58){\circle*{5.0}}%
+\put(352.20,108.53){\circle*{5.0}}%
+\put(355.90,111.47){\circle*{5.0}}%
+\put(359.60,114.42){\circle*{5.0}}%
+\put(363.30,117.37){\circle*{5.0}}%
+\put(367.00,120.32){\circle*{5.0}}%
+\put(392.90,129.16){\circle*{5.0}}%
+\put(396.60,132.11){\circle*{5.0}}%
+\cpl{415.0}{26.0}{steps}%
+\cpl{40.0}{150.0}{distance from the root}%
+\put(300.00,45.00){\circle*{5.0}}%
+\cpl{308.0}{45.0}{regeneration time}%
+\end{picture}
+\caption{\normalsize One simulated walk with $\lambda=1/2$ on a Galton--Watson tree whose vertices have one or two children with equal probability: the first $100$ steps of a run of $6{,}000$. A dot marks a regeneration time, when the walk reaches a new level and does not go below it again during the run. The increments of time and distance between successive dots are the independent blocks used in \eqref{eq:regen}.}\label{fig:regen}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:traj}Figure~\ref{fig:regen} shows such times on one path. Let $w$ run over the possible trajectories between two such regenerations, recorded together with the offspring numbers of the vertices that they leave. Write $n_w$ for the number of steps and $h_w\le n_w$ for the increase in distance from the root. There are countably many $w$. After a regeneration the walk is a walk on a fresh tree conditioned never to visit the parent of its starting point. At the end of $w$ it must again never visit the parent of its position, and the tree beyond this position is fresh. The two probabilities are both $\E b_\lambda$ and cancel. The walk goes below every earlier new level in $w$ before $w$ ends. So whether a time is a regeneration time, and which earlier times are, depends only on the path up to that time and on the walk never going below its present level. \phantomsection\label{def:pw}Thus $w$ has probability
+\[
+ p_w(\lambda)=\prod_{v}\Prob(Z=d_v)\prod_{i=1}^{n_w}\frac{\lambda^{\sigma_i}}{\lambda+d_{v_i}},
+\]
+where $v$ runs over the distinct vertices left by $w$, the $i$th step leaves $v_i$, and $\sigma_i$ is one for a step to the parent and zero for a step to a child. The increments of time and distance over successive regenerations are independent with this law, so the law of large numbers gives
+\begin{equation}\label{eq:regen}
+ v(\lambda)=\frac{\sum_w h_w p_w(\lambda)}{\sum_w n_w p_w(\lambda)} .
+\end{equation}
+For complex $z$ with $|z-\lambda|\le\delta<l$, each step changes the modulus of its factor by at most the ratio $(1+\delta/l)/(1-\delta/l)$. Hence
+\[
+ |p_w(z)|\le\left(\frac{1+\delta/l}{1-\delta/l}\right)^{n_w}p_w(\lambda).
+\]
+For $\delta$ small enough the ratio is at most $e^{a/2}$, and both sums in \eqref{eq:regen} converge uniformly on the disk. They are holomorphic there, and the denominator is at least one at $\lambda$. So $v$ is real analytic on $(0,1)$.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:Wn}For $|z|\le1/10$, induction in \eqref{eq:rec} gives $|b_n(z)-1|\le1/4$, since the real part of the child sum is at least $3Z/4$. The speed denominator has real part at least $3(Z+1)/4-11/10>0$, and the ratio involving $S$ is uniformly bounded. For the pair weight, use two independent sums $s,s'$ of wired child escapes in the two trees and cancel the factor $z$ to obtain
+\[
+ W_n(z)=\frac{b_n(z)x_n(z)}
+ {1-z/((z+s)(z+s'))}.
+\]
+Both factors $z+s,z+s'$ have real parts at least $13/20$, giving a uniform bound for $W_n$. The logarithm is again bounded by $C+\log Z$. Vitali's theorem now gives locally uniform convergence of the four expectations from convergence on a positive real interval. Direct substitution gives $W(0)=1$, $d(0)=\E\log Z$ and $v(0)=1$, with nonzero denominators. This proves the analytic extensions through zero.
+
+Finally the Denjoy--Carleman theorem~\cite[Theorem~1.2]{dc} gives quasianalyticity for the estimates with $j!L_j^j$. Indeed
+\[
+ \sum_{j\ge1}(j!L_j^j)^{-1/j}
+ \ge \sum_{j\ge1}\frac1{j\log(e+j)}=\infty .
+\]
+Thus a difference having zero derivatives of all orders at one point vanishes on the connected interval. The same statement for $L^p$-valued escape follows by applying continuous linear functionals. This completes the scalar assertions.
+
+\section{Proof of the speed transition}\label{sec:delproof}
+\begin{proof}
+\phantomsection\label{def:A0}In \eqref{eq:Ar} include $A_0$ for $\lambda>\mu$. The denominator is strictly positive almost surely, also when $\lambda<1$. Indeed in the reduced tree the initial line of single children is finite and the first branching raises the escape strictly above $1-\lambda$. For the sum $s$ of the reduced root's child escapes, the recursion gives
+\[
+ \frac{b}{\lambda-1+b}=\frac1\lambda\frac{s}{\lambda-1+s}.
+\]
+At a single child this is $1/\lambda$ times the child's ratio. At a branching vertex the right side is at most $2/\lambda$. The initial line has geometric tail $\mu^h$ at length $h$, so $A_0<\infty$ for $\lambda>\mu$. Averaging gives
+\[
+ \lambda A_0=\sum_{r\ge1}r\pi_r A_{r-1}=\mu A_0+B .
+\]
+
+\leavevmode\phantomsection\label{def:R}For $\lambda\ne1$, in A\"id\'ekon's formula on the original tree~\cite[Theorem~1.1]{aide}, condition on survival of the distinguished independent tree in the numerator. This common factor $p$ cancels. With $j$ original children let $R\sim\operatorname{Bin}(j,p)$ be the number of surviving child trees. The remaining two expectations are $\E[(Z\pm\lambda)A_R]$. Here a term with extinct distinguished tree contributes zero, as in the formula with the indicator of its survival. Since $\Prob(R=0)=q$ and $\Prob(R=r)=p\pi_r$ for $r\ge1$,
+\[
+ \E[(R\pm\lambda)A_R]=p M_\pm\pm q\lambda A_0.
+\]
+The binomial identity
+\[
+ (j-r)\Prob(R=r\mid Z=j)
+   =\frac{q}{p}(r+1)\Prob(R=r+1\mid Z=j)
+\]
+gives $\E[(Z-R)A_R]=q\sum_{r\ge1}r\pi_r A_{r-1}=q\lambda A_0$. This contribution cancels the extra term for the numerator and doubles it for the denominator. Substitute $A_0=B/(\lambda-\mu)$ to obtain \eqref{eq:delay}. At $\lambda=1$ with leaves, use the simple-walk formula~\cite[Chapter~17]{book} directly to avoid a possible $0/0$ event. Indeed $A_r=1/(r+1)$, and
+\[
+ \E[1/(1+R)\mid Z=j]=\frac{1-q^{j+1}}{p(j+1)}
+\]
+by integration of the binomial generating function. Thus the quotient above at one is exactly $\E[(Z-1)(1-q^{Z+1})/(Z+1)]/(1-q^2)$, the simple-walk speed.
+
+Apply the same holomorphic quotient argument as before on compact subintervals of $(\mu,m)$. At $\mu$, $B>0$ and every summand of $M_-$ is positive since the reduced degree is at least one. Thus the right side extends analytically through $\mu$ with the stated nonzero slope.
+\end{proof}
+
+\section{Finite checks}\label{sec:checks}
+The supplementary \href{https://github.com/yspennstate/escape-speed-and-harmonic-dimension-on-galton-watson-trees}{code and results} check several parts of the calculation. For the escape coefficients one method divides truncated series at each vertex. The other expands the reciprocal in \eqref{eq:Fh} by the binomial theorem with the unscaled bias as variable. Their product has constant term one and all subsequent terms through order 14 zero in each of 156 cases. The $2{,}340$ coefficient comparisons use exact rational arithmetic.
+
+For the perturbation bounds the code tries $5{,}040$ rational choices of degree, real sum, perturbation, bias and relative allowance. These include cases where the unmodified update has a nonpositive lower bound for the denominator. It tests the stronger right side $q(E-ts)_+$ in \eqref{eq:q}, where $s$ and $E$ are the sums, over the children, of the center values and of their perturbation bounds. This is permissible because $E\le ts+(E-ts)_+$. The grid illustrates the uniform inequalities of Lemma~\ref{lem:tail}.
+
+A separate rational test checks the binomial reduction of Section~\ref{sec:leaves}. We used 105 laws supported on $\{0,1,d\}$ with $2\le d\le8$, choosing five extinction probabilities and three masses at one. At each of three biases per law the inputs $A_r$ for $r\ge1$ are formal positive test values, with $A_0$ determined by the recursion. These 315 tests check the cancellation algebra. At bias one the inputs $1/(r+1)$ are exact, and the quotient agrees in all 105 cases with the simple-walk formula.
+
+Finally the code evaluates the scaled contour integral for $R=8.5$ by the trapezoid rule with 256 and 512 points. For the path use $\lambda=1$. For degrees alternating between one and four use $\lambda=2$. Both take terminal escape $2/3$. The Ces\`aro means $\bar a$ of the level weights, defined in Appendix~\ref{sec:lower}, are one and $3/2$. The tables record both the difference between quadrature orders and the error relative to the limiting value. The latter includes the finite-depth correction. Figure~\ref{fig:errors} plots that error against the depth.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}\normalsize
+\begin{picture}(424,180)%
+\fineline{48}{25}{304}{25}\fineline{48}{25}{48}{160}%
+\midbar{304}{129}{318}{129}\put(311,129){\circle*{4.4}}%
+\cpl{320}{129}{degree one}%
+\midbar{304}{95}{318}{95}\put(311,95){\sqmark{4.4pt}}%
+\cpl{320}{95}{degrees $1,4$}%
+\cpl{307}{12}{depth $n$}%
+\cpl{45}{168}{absolute error}%
+\cpt{26}{40}{$1/4$}%
+\fineline{44}{40}{48}{40}%
+\cpt{26}{55}{$1/2$}%
+\fineline{44}{55}{48}{55}%
+\cpt{26}{70}{$1$}%
+\fineline{44}{70}{48}{70}%
+\cpt{26}{85}{$2$}%
+\fineline{44}{85}{48}{85}%
+\cpt{26}{100}{$4$}%
+\fineline{44}{100}{48}{100}%
+\cpt{26}{115}{$8$}%
+\fineline{44}{115}{48}{115}%
+\cpt{26}{130}{$16$}%
+\fineline{44}{130}{48}{130}%
+\cpt{26}{145}{$32$}%
+\fineline{44}{145}{48}{145}%
+\cpt{55}{12}{$16$}%
+\cpt{93}{12}{$32$}%
+\cpt{131}{12}{$64$}%
+\cpt{169}{12}{$128$}%
+\cpt{207}{12}{$256$}%
+\cpt{245}{12}{$512$}%
+\cpt{283}{12}{$1024$}%
+\begingroup\linethickness{1.05pt}%
+\polyline(55.00,146.97)(93.00,129.02)(131.00,111.27)(169.00,94.41)(207.00,78.31)(245.00,62.72)(283.00,47.41)%
+\put(55.00,146.97){\circle*{4.4}}%
+\put(93.00,129.02){\circle*{4.4}}%
+\put(131.00,111.27){\circle*{4.4}}%
+\put(169.00,94.41){\circle*{4.4}}%
+\put(207.00,78.31){\circle*{4.4}}%
+\put(245.00,62.72){\circle*{4.4}}%
+\put(283.00,47.41){\circle*{4.4}}%
+\endgroup%
+\begingroup\linethickness{1.05pt}%
+\polyline(55.00,133.96)(93.00,114.30)(131.00,95.38)(169.00,77.77)(207.00,61.25)(245.00,45.42)(283.00,29.99)%
+\put(55.00,133.96){\sqmark{4.4pt}}%
+\put(93.00,114.30){\sqmark{4.4pt}}%
+\put(131.00,95.38){\sqmark{4.4pt}}%
+\put(169.00,77.77){\sqmark{4.4pt}}%
+\put(207.00,61.25){\sqmark{4.4pt}}%
+\put(245.00,45.42){\sqmark{4.4pt}}%
+\put(283.00,29.99){\sqmark{4.4pt}}%
+\endgroup%
+%
+\end{picture}
+\caption{\normalsize Absolute error of the contour integral at radius $8.5$ relative to its limit $-8\pi^2/\bar a$. Both axes are logarithmic. Points use the normalized integrals in \texttt{check.json}.}\label{fig:errors}
+\end{figure}
+
+\subsection{A numerical bound with a proof}\label{sec:numbound}
+Consider the law $\Prob(Z=0)=1/4$, $\Prob(Z=2)=3/4$. Then $q=1/3$, $\mu=1/2$, and $\pi_1=\pi_2=1/2$. At the threshold, \eqref{eq:jump} reduces to
+\begin{equation}\label{eq:slope}
+ v_{\rm orig}'(1/2+)=\frac12+\frac{3 A_2}{2 A_1}.
+\end{equation}
+For this law the right derivative lies in
+\[
+ \boxed{\quad[1.31728613691825101803911055,\,1.31728613691825101803911058]\quad}.
+\]
+\leavevmode\phantomsection\label{def:XVW}Here are two reproducible enclosures. The finer one uses moments of a nonnegative variable. At bias $1/2$ the reduced escape $X$ lies in $[1/2,3/4]$ by comparison with the regular trees of degrees one and two. Put $V=3-4X$. Conditional on the reduced degree $d$, write $W$ for the average of $d$ independent copies of $V$. Direct substitution into the recursion gives
+\begin{equation}\label{eq:positive}
+ V=\frac{6-3d+dW}{2+3d-dW}.
+\end{equation}
+\leavevmode\phantomsection\label{def:moments}For $d=1,2$, the right side and all its positive integer powers have nonnegative Taylor coefficients at zero. For each $1\le j\le84$ expand the $j$th power through order 84. Bound the omitted contribution to its expectation between zero and the exact tail at $W=1$. If $m_j=\E V^j$ with $m_0=1$, the required moments are
+\[
+ \E W^j=d^{-j}\!\!\!\sum_{j_1+\cdots+j_d=j}\!\!\!
+   \binom{j}{j_1,\ldots,j_d}\prod_{i=1}^d m_{j_i}.
+\]
+All the coefficients are nonnegative. Start with $[0,1]$ for every positive moment and $[1,1]$ at order zero. Each application of the two expansions with weights $1/2,1/2$ therefore yields valid bounds. Intersect each with its preceding interval.
+
+For $n=r+1$ and $W$ the average of $n$ copies of $V$, exchangeability gives
+\[
+ A_r=\frac1n\left(1+\frac{2}{3n-2}
+       \sum_{j=0}^{\infty}\left(\frac{n}{3n-2}\right)^j\E W^j\right).
+\]
+The unused tail is bounded by the tail of the geometric series. In \texttt{moments.py} the coefficient powers are computed as rational numbers, the stored coefficients and moments are rounded outwards to multiples of $10^{-56}$, and the last series is summed through order 84 with rational arithmetic. After 108 updates use the lower bound for $A_2$ with the upper bound for $A_1$, and conversely, in \eqref{eq:slope}. This proves the displayed enclosure. Each finite iteration gives a rigorous bound without a convergence assumption. Figure~\ref{fig:slope_width} shows how the width of the enclosure depends on the number of updates.
+
+As a separate check, \texttt{slope.py} starts from the constant lower and upper escapes $1/2$ and $3/4$. The map $s\mapsto s/(1/2+s)$ is increasing. At every update round the lower law down and the upper law up on a mesh of size $1/4096$. Round the respective cumulative probabilities up and down to multiples of $2^{-40}$. These changes preserve stochastic order. For $S$ the sum of $n$ escapes the function $S/(n(S-1/2))$ is decreasing, so the order of the two bounds reverses when estimating $A_{n-1}$. The convolutions of integer masses use base $2^{128}$. There are no carries since every coefficient is at most the total mass $(2^{40})^n\le 2^{120}$. Using exact convolutions and rounding each final summand outwards to multiples of $2^{-76}/(2^{40})^n$, 24 updates give the coarser interval $[1.317022880,1.317543617]$.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}\normalsize
+\begin{picture}(424,178)%
+\fineline{42}{26}{350}{26}\fineline{42}{26}{42}{158}%
+\cpl{40}{166}{enclosure width}%
+\cpl{372}{14}{updates}%
+\cpl{258}{132}{$3\cdot10^{-26}$}%
+\cpl{74}{105}{84 moments}%
+\cpt{19}{26}{$10^0$}\fineline{38}{26}{42}{26}%
+\cpt{19}{51}{$10^{-5}$}\fineline{38}{51}{42}{51}%
+\cpt{19}{76}{$10^{-10}$}\fineline{38}{76}{42}{76}%
+\cpt{19}{101}{$10^{-15}$}\fineline{38}{101}{42}{101}%
+\cpt{19}{126}{$10^{-20}$}\fineline{38}{126}{42}{126}%
+\cpt{19}{151}{$10^{-25}$}\fineline{38}{151}{42}{151}%
+\cpt{42}{14}{$0$}%
+\cpt{76.2}{14}{$12$}%
+\cpt{110.4}{14}{$24$}%
+\cpt{178.8}{14}{$48$}%
+\cpt{247.2}{14}{$72$}%
+\cpt{349.8}{14}{$108$}%
+\begingroup\linethickness{1.1pt}%
+\polyline(42.000,28.236)(47.700,32.608)(59.100,41.306)(76.200,54.345)(110.400,80.423)(178.800,132.578)(247.200,153.614)(349.800,153.614)%
+\put(42.000,28.236){\circle*{4}}%
+\put(47.700,32.608){\circle*{4}}%
+\put(59.100,41.306){\circle*{4}}%
+\put(76.200,54.345){\circle*{4}}%
+\put(110.400,80.423){\circle*{4}}%
+\put(178.800,132.578){\circle*{4}}%
+\put(247.200,153.614){\circle*{4}}%
+\put(349.800,153.614){\circle*{4}}%
+\endgroup%
+\end{picture}
+\caption{\normalsize Width of the rigorous interval for the right derivative at $\lambda=1/2$ with $\Prob(Z=2)=3/4$ and $\Prob(Z=0)=1/4$. The vertical scale is logarithmic. Each dot is computed from the two outward-rounded endpoints in \texttt{moments.json}. The last two widths coincide at the reported precision.}\label{fig:slope_width}
+\end{figure}
+
+\begin{thebibliography}{99}
+\bibitem{aide} E. A\"id\'ekon, \emph{Speed of the biased random walk on a Galton--Watson tree}, Probab. Theory Related Fields \textbf{159} (2014), 597--617. \arxiv{1111.4313}.
+\bibitem{bt} A. Bowditch and Y. Tokushige, \emph{Differentiability of the speed of biased random walks on Galton--Watson trees}, \arxiv{1906.07913}.
+\bibitem{nagel} J. Nagel, \emph{Biased random walk on a locally infinite Galton--Watson tree}, \arxiv{2610.08181}.
+\bibitem{retraction} A. Bowditch and Y. Tokushige, \emph{Retraction of: The speed of a biased random walk on a Galton--Watson tree is analytic}, Electron. Commun. Probab. \textbf{26} (2021), no.~58. \href{https://doi.org/10.1214/21-ECP437}{doi:10.1214/21-ECP437}.
+\bibitem{dc} A. Kriegl, P. W. Michor and A. Rainer, \emph{The convenient setting for quasianalytic Denjoy--Carleman differentiable mappings}, \arxiv{0909.5632}.
+\bibitem{lin} S. Lin, \emph{Harmonic measure for biased random walk in a supercritical Galton--Watson tree}, Bernoulli \textbf{25} (2019), 3652--3672. \arxiv{1707.01811}.
+\bibitem{lyons} R. Lyons, \emph{Random walks and percolation on trees}, Ann. Probab. \textbf{18} (1990), 931--958.
+\bibitem{lpp} R. Lyons, R. Pemantle and Y. Peres, \emph{Biased random walks on Galton--Watson trees}, Probab. Theory Related Fields \textbf{106} (1996), 249--264. \href{https://rdlyons.pages.iu.edu/pdf/biased7.pdf}{Article}.
+\bibitem{book} R. Lyons and Y. Peres, \emph{Probability on Trees and Networks}, Cambridge University Press, 2016. \href{https://rdlyons.pages.iu.edu/prbtree/book_pb.pdf\#page=589}{Online edition}.
+\bibitem{rous} P. Rousselin, \emph{Invariant measures, Hausdorff dimension and dimension drop of some harmonic measures on Galton--Watson trees}, Electron. J. Probab. \textbf{23} (2018), 1--31. \arxiv{1708.06965}.
+\bibitem{shmalo} Y. Shmalo, \emph{The dimension of harmonic measure on Galton--Watson trees increases strictly with the bias}, preprint (2026). \href{https://doi.org/10.5281/zenodo.25232949}{doi:10.5281/zenodo.25232949}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+The table gives for each symbol the section that introduces it and the page of its definition. A few letters have
+a different meaning in different sections and then have one row for each.
+
+{\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.47\linewidth}ll@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\lambda$, $Z$, $b(T,\lambda)$, $\Prob_T^\lambda$ & bias of the walk, offspring number, probability of never visiting the added parent, and the law of the walk on a tree $T$ & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:walk]{p.~\pageref*{def:walk}}}\\
+$m$, $k$, $D$ & mean, smallest and largest offspring number & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:walk]{p.~\pageref*{def:walk}}}\\
+$b_\lambda$, $A_{j,p}$, $L_j$, $j$, $p$ & random escape, size of its $j$th Taylor coefficient in the norm of exponent $p$, and the factor $\log(e+j)$ & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:coef]{p.~\pageref*{def:coef}}}\\
+$v(\lambda)$, $d(\lambda)$, $h$, $e^{-h}$ & speed, harmonic dimension, length of the common part of two rays and their distance & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:vd]{p.~\pageref*{def:vd}}}\\
+$S$, $M_\pm$ & sum of $Z+1$ independent escapes and the two expectations in the speed formula & \mbox{Section~\ref{sec:speedformula}} & \mbox{\hyperref[def:speed]{p.~\pageref*{def:speed}}}\\
+$f$, $q$, $p$, $\mu$, $\pi_r$ & generating function, extinction and survival probabilities, $f'(q)$ and the offspring law of the surviving tree & \mbox{Section~\ref{sec:leaves}} & \mbox{\hyperref[def:leaves]{p.~\pageref*{def:leaves}}}\\
+$v_{\rm orig}$ & speed on the tree with its finite branches & \mbox{Section~\ref{sec:leaves}} & \mbox{\hyperref[def:vorig]{p.~\pageref*{def:vorig}}}\\
+$x_0$, $x_i$, $A_r$, $B$ & independent escapes on the reduced tree, their symmetric averages and a weighted sum of these & \mbox{Section~\ref{sec:leaves}} & \mbox{\hyperref[def:Ar]{p.~\pageref*{def:Ar}}}\\
+$X$, $V$, $W$ & reduced escape, its rescaling $3-4X$ and an average of independent copies, in the numerical example & \mbox{Section~\ref{sec:numbound}} & \mbox{\hyperref[def:XVW]{p.~\pageref*{def:XVW}}}\\
+$m_j$, $\E W^j$ & moments of the rescaled escape and of its average & \mbox{Section~\ref{sec:numbound}} & \mbox{\hyperref[def:moments]{p.~\pageref*{def:moments}}}\\
+$T_i$, $b_n$, $s_n$, $n$ & child subtrees, wired escape of depth $n$, sum of the child escapes, and the depth & \mbox{Appendix~\ref{sec:wired}} & \mbox{\hyperref[def:wired]{p.~\pageref*{def:wired}}}\\
+$I$, $l$, $L$, $a$, $C$ & compact interval of biases, its endpoints and the constants of the uniform bound & \mbox{Appendix~\ref{sec:wired}} & \mbox{\hyperref[def:interval]{p.~\pageref*{def:interval}}}\\
+$c$, $p_0$, $b_L$ & threshold for the escape at the upper bias, and the probability of exceeding it & \mbox{Appendix~\ref{sec:wired}} & \mbox{\hyperref[def:p0]{p.~\pageref*{def:p0}}}\\
+$K_e$, $V_e$, $U_n$ & number of good siblings at an edge, the factor of that edge and the largest product along a path & \mbox{Appendix~\ref{sec:wired}} & \mbox{\hyperref[def:path]{p.~\pageref*{def:path}}}\\
+$B_d$, $a_d(h)$, $\rho$ & binomial count of good siblings, the sum of moments of the edge factors and its average & \mbox{Appendix~\ref{sec:wired}} & \mbox{\hyperref[def:Bd]{p.~\pageref*{def:Bd}}}\\
+$z$, $\delta$, $u$ & complex bias, its relative distance from $\lambda$, and one minus the wired escape & \mbox{Appendix~\ref{sec:uniform}} & \mbox{\hyperref[def:incr]{p.~\pageref*{def:incr}}}\\
+$f$, $f_{n,\lambda}$, $r_n$ & function of a real parameter, its holomorphic approximants and the radii of their disks & \mbox{Appendix~\ref{sec:wired}} & \mbox{\hyperref[def:approx]{p.~\pageref*{def:approx}}}\\
+$J_j$ & limit of the $j$th derivatives of the approximants & \mbox{Appendix~\ref{sec:wired}} & \mbox{\hyperref[def:Jj]{p.~\pageref*{def:Jj}}}\\
+$e_h$ & bound for the relative change at height $h$ above the boundary & \mbox{Appendix~\ref{sec:wired}} & \mbox{\hyperref[def:eh]{p.~\pageref*{def:eh}}}\\
+$\theta$ & exponent in the two-constants bound & \mbox{Appendix~\ref{sec:wired}} & \mbox{\hyperref[def:thetaexp]{p.~\pageref*{def:thetaexp}}}\\
+$r$, $\widetilde b$, $D_v$ & radius of the disk, surrogate escape and its perturbation bound at the vertex $v$ & \mbox{Appendix~\ref{sec:clip}} & \mbox{\hyperref[def:surr]{p.~\pageref*{def:surr}}}\\
+$s$, $E$, $H(s,E)$, $t_0$, $t_1$, $\delta$ & sums over the children of the centre values and of their bounds, the bound so obtained, and the constants of the stopping rule & \mbox{Appendix~\ref{sec:clip}} & \mbox{\hyperref[def:H]{p.~\pageref*{def:H}}}\\
+$X_v(t)$, $Y$, $q$ & excess over the allowance $tb$, its sum over the children and a contraction factor & \mbox{Appendix~\ref{sec:clip}} & \mbox{\hyperref[def:excess]{p.~\pageref*{def:excess}}}\\
+$\eta$ & small constant fixed before the stopping constants & \mbox{Appendix~\ref{sec:clip}} & \mbox{\hyperref[def:eta]{p.~\pageref*{def:eta}}}\\
+$c_*$, $r_n$ & constant and radius of the logarithmic disks & \mbox{Appendix~\ref{sec:clip}} & \mbox{\hyperref[def:clipr]{p.~\pageref*{def:clipr}}}\\
+$e_h$ & largest conditional mean error of the surrogate at height $h$ & \mbox{Appendix~\ref{sec:clip}} & \mbox{\hyperref[def:meanerr]{p.~\pageref*{def:meanerr}}}\\
+$\tau$ & constant $t_1+\delta/\eta$, kept below one half & \mbox{Appendix~\ref{sec:clip}} & \mbox{\hyperref[def:tau]{p.~\pageref*{def:tau}}}\\
+$\theta$ & ratio $q/\rho$ & \mbox{Appendix~\ref{sec:clip}} & \mbox{\hyperref[def:theta]{p.~\pageref*{def:theta}}}\\
+$B_J$, $J$ & comparison sequence, equal to $J$ or to $L_J$, and the largest order of differentiation & \mbox{Appendix~\ref{sec:lower}} & \mbox{\hyperref[def:running]{p.~\pageref*{def:running}}}\\
+$d_i$, $\alpha$, $a_i$, $\bar a$ & prescribed degrees, the proportion of the larger one, level weights and their Ces\`aro mean & \mbox{Appendix~\ref{sec:lower}} & \mbox{\hyperref[def:degrees]{p.~\pageref*{def:degrees}}}\\
+$z$, $w$, $U(w)$, $F_h$ & rescaled complex bias, its local variable, the terminal function and the reciprocal escape at distance $h$ from the root & \mbox{Appendix~\ref{sec:lower}} & \mbox{\hyperref[def:profile]{p.~\pageref*{def:profile}}}\\
+$\Phi(w)$ & limiting scaled reciprocal profile & \mbox{Appendix~\ref{sec:lower}} & \mbox{\hyperref[def:Phi]{p.~\pageref*{def:Phi}}}\\
+$R_n$ & radius of the contour that stays away from the intermediate zeros & \mbox{Appendix~\ref{sec:lower}} & \mbox{\hyperref[def:Rn]{p.~\pageref*{def:Rn}}}\\
+$P_v$, $Q_v$, $U_v$ & numerator and denominator of the response at a vertex, and the terminal functions & \mbox{Appendix~\ref{sec:lower}} & \mbox{\hyperref[def:pairs]{p.~\pageref*{def:pairs}}}\\
+$P/Q$, $N$ & response at the root and number of vertices of the finite tree & \mbox{Appendix~\ref{sec:lower}} & \mbox{\hyperref[def:response]{p.~\pageref*{def:response}}}\\
+$g$ & bounded function divided by the factors of its zeros & \mbox{Appendix~\ref{sec:lower}} & \mbox{\hyperref[def:g]{p.~\pageref*{def:g}}}\\
+$\xi_j$ & Taylor coefficient of order $j$ of the escape & \mbox{Appendix~\ref{sec:jets}} & \mbox{\hyperref[def:xi]{p.~\pageref*{def:xi}}}\\
+$K_J$, $\gamma$, $U_T$ & largest coefficient size through order $J$, a small constant and the Taylor polynomial of a subtree & \mbox{Appendix~\ref{sec:jets}} & \mbox{\hyperref[def:KJ]{p.~\pageref*{def:KJ}}}\\
+$\mathcal E$ & event that prescribes the finite tree and the class of the terminal polynomials & \mbox{Appendix~\ref{sec:jets}} & \mbox{\hyperref[def:event]{p.~\pageref*{def:event}}}\\
+$V$ & Taylor polynomial at the root & \mbox{Appendix~\ref{sec:jets}} & \mbox{\hyperref[def:root]{p.~\pageref*{def:root}}}\\
+$b$, $x$, $s$, $\Delta$, $W$, $F$ & escapes of two independent trees, child sum, denominator of the pair weight, the weight and the logarithmic increment & \mbox{Appendix~\ref{sec:scalar}} & \mbox{\hyperref[def:pairweight]{p.~\pageref*{def:pairweight}}}\\
+$w(b)$, $S_j$ & density of the invariant law and the sum of $j$ independent escapes & \mbox{Appendix~\ref{sec:scalar}} & \mbox{\hyperref[def:wb]{p.~\pageref*{def:wb}}}\\
+$S_d$, $\widehat S_d$ & sum of $d$ independent escapes and the matching sum of approximations & \mbox{Appendix~\ref{sec:scalar}} & \mbox{\hyperref[def:Sd]{p.~\pageref*{def:Sd}}}\\
+$G(S)$ & factor in the speed formula & \mbox{Appendix~\ref{sec:scalar}} & \mbox{\hyperref[def:G]{p.~\pageref*{def:G}}}\\
+$\Delta_n$ & denominator of the pair weight at depth $n$ & \mbox{Appendix~\ref{sec:scalar}} & \mbox{\hyperref[def:Deltan]{p.~\pageref*{def:Deltan}}}\\
+$\widetilde\Delta$, $a_0$ & stopped pair denominator and the margin $l-1$ & \mbox{Appendix~\ref{sec:scalar}} & \mbox{\hyperref[def:a0]{p.~\pageref*{def:a0}}}\\
+$\pi_1$ & probability of exactly one child & \mbox{Appendix~\ref{sec:scalar}} & \mbox{\hyperref[def:pi1]{p.~\pageref*{def:pi1}}}\\
+$w$, $n_w$, $h_w$ & path between two regenerations, its number of steps and its gain in height & \mbox{Appendix~\ref{sec:scalar}} & \mbox{\hyperref[def:traj]{p.~\pageref*{def:traj}}}\\
+$p_w(\lambda)$, $\sigma_i$ & probability of such a path and the indicator of a step to the parent & \mbox{Appendix~\ref{sec:scalar}} & \mbox{\hyperref[def:pw]{p.~\pageref*{def:pw}}}\\
+$W_n$ & pair weight at depth $n$ near zero bias & \mbox{Appendix~\ref{sec:scalar}} & \mbox{\hyperref[def:Wn]{p.~\pageref*{def:Wn}}}\\
+$A_0$ & the average $A_r$ at $r=0$ & \mbox{Appendix~\ref{sec:delproof}} & \mbox{\hyperref[def:A0]{p.~\pageref*{def:A0}}}\\
+$R$ & number of surviving child trees & \mbox{Appendix~\ref{sec:delproof}} & \mbox{\hyperref[def:R]{p.~\pageref*{def:R}}}\\
+\end{longtable}}
+\end{document}
